@@ -25,6 +25,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
      - The Line's row in `~/.claude/factory-log.md`.
      - Every session log of the Line's worktree, subagent transcripts included: Claude Code stores them under `~/.claude/projects/` in the directory named after the worktree's absolute path.
      - The PR/MR and its review threads (`gh pr view --comments` / `glab mr view --comments`).
+   - Returns (Line mode): `Returns:` in `line.md` above 0 → every finding whose source is a reviewer or QA ranks first. For each, ask which Station before the hand-over should have stopped it — `qa` pre-check, `code-review`, `verify-change`, `tdd`, grilling — and what it lacked.
    - **Factory**: group the rows and findings by the Station that missed them. A group with 2+ Lines is a **recurring finding** and outranks everything else.
 
 3. Look for candidates for improvement in these categories.
@@ -44,7 +45,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 5. **Line and Factory modes** — after the user picks which candidates to apply and they land:
    - Fill the Line's `→ Station changes` column in `~/.claude/factory-log.md` with each applied change (file + one line). A finding left without a change stays listed, so the next Factory retro sees it recur.
    - Mark each finding the change addresses in `findings.md` as `→ <file>`.
-   - Line mode: set `Status: done` in `line.md`, and offer to remove the Line's worktree (`git worktree remove <path>`) once its branch is merged.
+   - Line mode, PR/MR merged and QA passed: set `Status: done` in `line.md` and offer to remove the Line's worktree (`git worktree remove <path>`). A Line still `handed-over` or `returned` keeps its status — a mid-Line retro is fine, and the closing one still follows.
 
 ## Reference
 

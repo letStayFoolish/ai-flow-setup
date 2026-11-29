@@ -26,7 +26,11 @@ Find the config the way other skills do: the `## Agent skills` section of `CLAUD
 
 ## 3. Status or intake
 
-The current branch has `~/.claude/lines/<line>/line.md` → **status** (step 6). Otherwise an argument → **intake** (step 4). Neither → list open Lines (every `line.md` with `Status:` other than `done`, with their next step) and ask for a task.
+First, **return check** (step 7) over every Line in `handed-over`. Then:
+
+- The current branch has `~/.claude/lines/<line>/line.md` → **status** (step 6).
+- Otherwise an argument → **intake** (step 4).
+- Neither → list open Lines (every `line.md` with `Status:` other than `done`, with their state and next step) and ask for a task.
 
 ## 4. Intake and triage
 
@@ -37,8 +41,9 @@ The current branch has `~/.claude/lines/<line>/line.md` → **status** (step 6).
    - Can't fetch it (no MCP, no auth) → ask the developer to paste it. Never reconstruct a ticket from its title.
 2. **Size it** per **Entry triage** in `software-factory.md`, from the ticket and the code it touches: **S**, **M** or **L**, one line of why. Brownfield (code or `CONTEXT.md` exists in the area) → grilling is `/grill-with-docs`; greenfield → `/grill-me`.
 3. **Already taken?** The ticket is in the state the config's `Claim ticket` moves it to (e.g. labelled `agent-in-progress`), or another `line.md` points to it → say who has it, stop.
-4. **WIP limit** per `software-factory.md` — full → say which Lines block it, stop.
-5. **Gate** — present size, why, and the route as its command list (step 5). Wait for the developer to confirm or overrule. Never start a Line on your own sizing.
+4. **Finish before start** — a Line in `returned` → name it, stop: its fix comes first.
+5. **WIP limit** per `software-factory.md` — full → say which Lines block it, stop.
+6. **Gate** — present size, why, and the route as its command list (step 5). Wait for the developer to confirm or overrule. Never start a Line on your own sizing.
 
 ## 5. Start the Line
 
@@ -53,7 +58,8 @@ Ticket: <URL/key/file/"pasted"> → ~/.claude/lines/<line>/ticket.md
 Ticket id: <number/key the tracker commands take, or none>
 Size: <S|M|L> — <why>
 Worktree: <absolute path>
-Status: active
+Status: active          # active → handed-over ⇄ returned → done
+Returns: 0
 Started: <YYYY-MM-DD>
 
 ## Route
@@ -65,11 +71,11 @@ Routes (each line is one command the developer types; `<ticket>` = the `ticket.m
 
 | Size | Route |
 |---|---|
-| S | `/implement <ticket>` → `/pr` → review + QA (developer) → `/verify-change` → `/retro` |
-| M | `/grill-with-docs <ticket>` (or `/grill-me`), short → `/to-spec` → `/to-tickets` → `/implement-spec <spec>` → `/pr` → review + QA (developer) → `/verify-change` → `/retro` |
+| S | `/implement <ticket>` → `/pr` → `/verify-change` → hand over → merged + QA passed → `/retro` |
+| M | `/grill-with-docs <ticket>` (or `/grill-me`), short → `/to-spec` → `/to-tickets` → `/implement-spec <spec>` → `/pr` → `/verify-change` → hand over → merged + QA passed → `/retro` |
 | L | as M, full grilling, several tickets |
 
-A reviewer returns the PR/MR with comments → insert `/address-review <PR/MR>` before `/verify-change`.
+`/verify-change` is the developer's own check before colleagues spend time on it. **Hand over** = mark the PR/MR ready for review; the Line goes to `Status: handed-over`, and colleagues review and QA test. A return adds steps to the route (step 7).
 
 5. `Next: <first command>`.
 
@@ -83,14 +89,41 @@ Read `line.md`. Tick each step whose evidence exists, then name the first untick
 | `/to-spec` | the spec exists where `issue-tracker.md` publishes specs |
 | `/to-tickets` | tickets exist and point to the spec |
 | `/implement` / `/implement-spec` | commits ahead of base on the Line branch; for a Line, `qa-precheck.md` exists |
-| `/pr` | `gh pr view` / `glab mr view` finds the PR/MR; the ticket not yet in the `Ticket in review` state → run that command now |
-| review + QA | PR/MR approved, or the developer says so; returned with comments → insert `/address-review` |
-| `/verify-change` | its report in this Line's sessions, or the developer says so |
+| `/pr` | `gh pr view` / `glab mr view` finds the PR/MR |
+| `/verify-change` | its report under `.scratch/verify/` for the current `HEAD`, or the developer says so |
+| hand over | the PR/MR is no longer a draft (the developer marks it ready: `gh pr ready` / `glab mr update --ready`) → set `Status: handed-over` and run the config's `Ticket in review` |
+| merged + QA passed | the PR/MR is merged and the ticket isn't in the `Ticket returned` state (the developer confirms QA passed when the tracker can't tell) |
 | `/retro` | `line.md` `Status: done` |
 
 Before the next command, check `~/.claude/factory-log.md` and every `~/.claude/lines/*/findings.md`: the same Station missing the same kind of finding in 2+ Lines → say so and put `/retro` first.
 
 `Next: <command> <argument>`.
+
+## 7. Return check
+
+A `handed-over` Line is **returned** when either holds:
+
+- the PR/MR has changes requested (`gh pr view --json reviewDecision` = `CHANGES_REQUESTED`; GitLab: unresolved threads on an unapproved MR);
+- the ticket is in the config's `Ticket returned` state.
+
+On a return:
+
+1. Set `Status: returned`, increment `Returns:`.
+2. Run `Claim ticket` again, so the tracker shows the work is back with the developer.
+3. Collect what came back — review threads, the QA team's comment on the ticket — and append each to `findings.md` with its source (`reviewer @x`, `QA`) and one class per **Finding classes**.
+4. Add the steps to the route, after the hand-over, by class:
+
+| Class | Steps |
+|---|---|
+| code bug, from PR/MR threads | `/address-review <PR/MR>` → push → `/verify-change` → hand over |
+| code bug, from QA | `/implement <findings.md entry>` in the same worktree → `/pr` (refreshes the description) → `/verify-change` → hand over |
+| spec gap | the developer decides (or asks the ticket owner), updates the spec → then as code bug; too big for this ticket → a new ticket, this Line keeps its scope |
+| out of the ticket's scope | a new ticket; reply to the returner with its link |
+
+5. A QA return → add a row to `~/.claude/factory-log.md` (`MR returned: y`, source `QA`, findings). Returns through PR/MR threads are logged by `/address-review`.
+6. `Next:` the first added step. A returned Line always comes before starting new work.
+
+On the next hand-over: `Ticket in review` again, `Status: handed-over`.
 
 ## Rules
 

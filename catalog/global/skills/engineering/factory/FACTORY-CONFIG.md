@@ -13,5 +13,6 @@ Per-repo file, next to `issue-tracker.md` (default `docs/agents/factory.md`). Dr
 - Run the app: <how QA starts the app from a worktree — a command or a skill name; or none>
 - Off limits unattended: <shared resources no agent may touch, e.g. stage DB, message brokers; or none>
 - Claim ticket: <command run when a Line starts, `<ticket>` = its number/key, e.g. `gh issue edit <ticket> --remove-label ready-for-agent --add-label agent-in-progress`; or none>
-- Ticket in review: <command run once the PR/MR exists, e.g. `gh issue edit <ticket> --remove-label agent-in-progress --add-label agent-review`; or none>
+- Ticket in review: <command run when the developer hands the PR/MR over to review and QA, e.g. `gh issue edit <ticket> --remove-label agent-in-progress --add-label agent-review`; or none>
+- Ticket returned: <how to see that review or QA sent the ticket back, besides changes requested on the PR/MR — e.g. label `qa-rejected`, Jira status `Reopened`; or none>
 ```

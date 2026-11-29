@@ -97,12 +97,13 @@ argument says where the Line stands and what comes next.
 
 | Size | Route |
 |---|---|
-| **S** | `/implement` → `/pr` → review + QA → `/verify-change` → `/retro` |
-| **M** | `/grill-with-docs` (short) → `/to-spec` → `/to-tickets` → `/implement-spec` → `/pr` → review + QA → `/verify-change` → `/retro` |
+| **S** | `/implement` → `/pr` → `/verify-change` → hand over → merged + QA passed → `/retro` |
+| **M** | `/grill-with-docs` (short) → `/to-spec` → `/to-tickets` → `/implement-spec` → `/pr` → `/verify-change` → hand over → merged + QA passed → `/retro` |
 | **L** | as M, full grilling, several tickets |
 
-If a reviewer returns the PR/MR with comments, `/address-review` comes before
-`/verify-change`.
+`/verify-change` is your own check before colleagues spend time on it.
+**Hand over** = mark the PR/MR ready for review (`gh pr ready` /
+`glab mr update --ready`); `/factory` then moves the ticket to review.
 
 ### Human Gates — where you decide
 
@@ -130,7 +131,34 @@ Pushes the branch and posts the description directly on the PR (GitHub) or
 MR (GitLab) — creates a draft against the base branch, or updates the
 existing one. No local `PR.md`.
 
-## 4. Reviewing a Line's PR/MR
+## 4. When review or QA sends it back
+
+A handed-over Line is **returned** when the PR/MR gets changes requested, or
+the ticket lands in the state the factory config names under
+`Ticket returned` (e.g. a `qa-rejected` label, Jira `Reopened`). `/factory`
+checks every handed-over Line on each run and tells you:
+
+```text
+active ──/pr──▶ handed-over ──merged + QA passed──▶ /retro ──▶ done
+                   │    ▲
+          returned ▼    │ fix → push → /verify-change → hand over
+                 returned
+```
+
+It claims the ticket back, writes what came back to the Line's
+`findings.md` with its source and class, and adds the steps:
+
+| What came back | Steps |
+|---|---|
+| reviewer comments on the PR/MR | `/address-review` → push → `/verify-change` → hand over |
+| a bug from QA | `/implement <finding>` in the same worktree → `/pr` → `/verify-change` → hand over |
+| a spec gap | you (or the ticket owner) decide and update the spec, then fix; too big → a new ticket |
+| out of the ticket's scope | a new ticket; reply with its link |
+
+A returned Line comes before any new one. Every return is a Station that
+missed something before the hand-over, so the closing `/retro` starts there.
+
+## 5. Reviewing a Line's PR/MR
 
 Read the **Review Guide** in the description, in this order:
 
@@ -144,7 +172,7 @@ decide, update the spec), **Station issue** (a Station let it through). Add
 your own findings to `~/.claude/lines/<line>/findings.md`; the Stations add
 theirs.
 
-## 5. Feedback loop — `/retro`
+## 6. Feedback loop — `/retro`
 
 `/retro` closes every Line. It reads the Line's ticket, spec, findings, QA
 pre-check, PR/MR threads and every session that ran in the Line's worktree,
@@ -157,7 +185,7 @@ Station. What you apply goes into `~/.claude/factory-log.md`
 same kind of finding in two Lines. Outside the factory, `/retro` still works
 on a plain session.
 
-## 6. Limits
+## 7. Limits
 
 - At most 2 active Lines and 2 finished Lines waiting for QA/review.
 - One app running at a time for QA, from the Line's worktree.

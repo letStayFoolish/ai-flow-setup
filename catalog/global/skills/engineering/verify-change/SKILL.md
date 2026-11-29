@@ -124,4 +124,4 @@ The report is complete when every item from step 2 and every screen/endpoint fro
 
 ## In a Line
 
-The branch has `~/.claude/lines/<line>/line.md` → append every **broken** and **gap** item to `findings.md` there (format in `~/.claude/docs/software-factory.md`), tick `/verify-change` in `line.md`, and end with `Next: /retro`.
+The branch has `~/.claude/lines/<line>/line.md` → append every **broken** and **gap** item to `findings.md` there (format in `~/.claude/docs/software-factory.md`), tick `/verify-change` in `line.md`, and end with `Next: hand over — mark the PR/MR ready for review (gh pr ready / glab mr update --ready), then /factory` when VERIFIED, or the fix loop's next step when not.

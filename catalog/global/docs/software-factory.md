@@ -5,7 +5,7 @@ Applies to any repo, tracker (GitHub/GitLab issues, Jira, local markdown, pasted
 ## Terms
 
 - **Software Factory** — way of working where the developer designs and maintains the production line (skills, rules, tests) instead of hand-producing each part. Not a platform.
-- **Line** — one task going from ticket to merged PR/MR, in its own git worktree and branch. Several Lines run concurrently. State: `~/.claude/lines/<line>/` (`<line>` = branch name with `/` → `-`): `line.md` (size, route, ticked steps), `ticket.md`, `findings.md`, `qa-precheck.md`.
+- **Line** — one task going from ticket to merged PR/MR that passed QA, in its own git worktree and branch. Several Lines run concurrently. State: `~/.claude/lines/<line>/` (`<line>` = branch name with `/` → `-`): `line.md` (size, route, ticked steps), `ticket.md`, `findings.md`, `qa-precheck.md`.
 - **Station** — a standardized step, embodied as a skill or agent: `grill-with-docs`/`grill-me`, `to-spec`, `to-tickets`, `implement`/`implement-spec`, `code-review`, `qa`, `pr`, `verify-change`, `address-review`, `retro`.
 - **Orchestrator** — `/factory`: checks setup, takes the task, sizes it, starts the Line, and names the next command. It never runs a Station; the developer types each one.
 - **Automated Check** — feedback the agent uses to verify itself without a human (red/green tests, build, `code-review`).
@@ -20,7 +20,9 @@ Applies to any repo, tracker (GitHub/GitLab issues, Jira, local markdown, pasted
 - **Schema ownership** — every ticket carries `Schema: yes|no` (`implement-spec` infers it when missing). Schema tickets form one `blocked by` chain and never run in parallel; each adds exactly one migration. Parallel migrations collide in the model snapshot.
 - **Integration gate** — after the last merge, before the PR/MR: full verify, migrations applied/rolled back/re-applied on the config's disposable database, `code-review` against the spec, `qa` pre-check against the spec's acceptance criteria. At most two fix rounds; then the Line stops.
 - **Push + PR/MR** — the developer runs `/pr`: it pushes and opens a draft PR/MR on the repo's host with the description posted on it. No local `PR.md`.
-- **Ticket state** — the tracker follows the Line: `/factory` claims the ticket when the Line starts, `/pr` moves it to review, through the config's `Claim ticket` / `Ticket in review` commands. A claimed ticket is never started twice.
+- **Line states** — `active` → `handed-over` (PR/MR ready, colleagues review and QA test) ⇄ `returned` (changes requested, or the ticket is in the config's `Ticket returned` state) → `done` (merged, QA passed, `/retro` ran). `/verify-change` runs before every hand-over.
+- **Ticket state** — the tracker follows the Line through the config's commands: `Claim ticket` when the Line starts or comes back, `Ticket in review` at every hand-over. A claimed ticket is never started twice.
+- **Returns** — a returned Line is fixed in its own worktree before any new Line starts. Every finding that came back goes to `findings.md` with its source (reviewer, QA) and class; each one is evidence that a Station missed it before the hand-over. A Line with returns always gets `/retro`, and its findings rank first there.
 - **QA pre-check before human review** — the developer reviews a PR/MR that already runs. The `qa` pre-check doesn't replace the developer's QA Human Gate; it shortens it.
 - **WIP limit** — max 2 active Lines and max 2 finished Lines waiting for QA/review; no new Line starts while the QA queue is full. Raise only after measuring.
 - **Unattended ambiguity** — implementation detail: record under `Assumptions:` in the ticket and continue. Contradiction with spec or domain: stop the Line and ask.
@@ -43,12 +45,12 @@ Applies to any repo, tracker (GitHub/GitLab issues, Jira, local markdown, pasted
 
 ## Pilot
 
-Per Line log: findings (and how many became Station changes), PR/MR returned by review (y/n), nights spent waiting on the developer.
+Per Line log: findings (and how many became Station changes), returns from review and from QA, nights spent waiting on the developer.
 Stop signal: returned PRs/MRs rise, or the developer no longer understands code they ship.
 
 ## Log
 
 Rows live in `~/.claude/factory-log.md`, outside this catalog-managed file. `implement-spec` appends a row per Line, `address-review` one per PR/MR returned by a reviewer, `/retro` fills `→ Station changes`; the developer fills `MR returned` and nights waiting. Header:
 
-| Date | Line | Size | Findings → Station that missed it | Fix rounds | → Station changes | MR returned | Nights waiting |
-|---|---|---|---|---|---|---|---|
+| Date | Line | Size | Findings → Station that missed it | Fix rounds | → Station changes | MR returned | Returns (review / QA) | Nights waiting |
+|---|---|---|---|---|---|---|---|---|

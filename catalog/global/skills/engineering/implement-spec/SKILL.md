@@ -48,10 +48,10 @@ Communication to and from subagents should be sparse. Communicate primarily thro
 
    Fix code-review findings and QA `code bug` findings in a single **implementer subagent**, then rerun the gate from 7.1. At most two fix rounds; still failing → stop the Line and report what fails. A QA `spec gap` or a contradiction with the spec → stop the Line and report it; don't fix it.
 
-8. Save the QA pre-check table to `~/.claude/lines/<line>/qa-precheck.md` (`<line>` = branch name with `/` → `-`), where `pr` picks it up for the Review Guide. If a draft PR exists (step 3), call the Skill tool with `pr` to replace its description, then mark it ready for review. Otherwise resolve each ticket the way the issue tracker closes work, and report the integration branch, the QA pre-check table, and that the branch is ready for the developer's `/pr`.
+8. Save the QA pre-check table to `~/.claude/lines/<line>/qa-precheck.md` (`<line>` = branch name with `/` → `-`), where `pr` picks it up for the Review Guide. If a draft PR exists (step 3), call the Skill tool with `pr` to replace its description; leave it a draft — the developer hands it over after `/verify-change`. Otherwise resolve each ticket the way the issue tracker closes work, and report the integration branch, the QA pre-check table, and that the branch is ready for the developer's `/pr`.
 
 9. Clean up all **implementer subagent** worktrees.
 
 10. Append one row to `~/.claude/factory-log.md` (create it with the header from `~/.claude/docs/software-factory.md` if missing): the spec, code-review and QA pre-check findings with the Station that should have caught each, fix rounds used, `MR returned` left blank for the developer. Append the same findings to `~/.claude/lines/<line>/findings.md` (format in `software-factory.md`).
 
-11. `~/.claude/lines/<line>/line.md` exists → tick `/implement-spec` in it. End the report with `Next: /pr` (or `Next: review + QA` when step 8 already marked the PR/MR ready).
+11. `~/.claude/lines/<line>/line.md` exists → tick `/implement-spec` in it. End the report with `Next: /pr` (or `Next: /verify-change` when step 8 already refreshed the PR/MR).
