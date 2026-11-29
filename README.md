@@ -60,22 +60,55 @@ run if the skill names above don't mean anything yet.
 
 ## Software Factory
 
-[`catalog/global/docs/software-factory.md`](./catalog/global/docs/software-factory.md)
-describes running several specs (Lines) in parallel, each in its own git
-worktree, with humans at the gates (grilling, QA, review, push).
+Run tasks as Lines — each in its own git worktree, sized first, with the
+developer typing every step and deciding at every gate. Works with any repo,
+GitHub or GitLab, and any tracker (GitHub/GitLab issues, Jira, local
+markdown files, or ticket text pasted into the session).
 
+- How to use it: [`docs/software-factory-guide.md`](./docs/software-factory-guide.md)
+- Terms and rules: [`catalog/global/docs/software-factory.md`](./catalog/global/docs/software-factory.md)
+
+### Install on the factory host
+
+<!-- BUNDLE:factory:START -->
 ```bash
-npx github:letStayFoolish/ai-flow-setup factory-line software-factory
-ln -sf ~/.claude/bin/factory-line ~/.local/bin/factory-line   # once per machine
-factory-line fix IWS-1234-alarm-ack-timeout
+npx github:letStayFoolish/ai-flow-setup factory
 ```
 
-The first run fetches the base branch, creates the worktree
-`.claude/worktrees/<name>` on `<type>/<name>` (no upstream), initializes
-submodules, and opens `claude` with `/grill-with-docs <JIRA-KEY>`. Later runs
-open a fresh session in the existing worktree. Override defaults with
-`FACTORY_BASE_BRANCH` (default `develop`) and `FACTORY_SUBMODULES`
-(space-separated paths). Requires git ≥ 2.31.
+Installs:
+
+| Entry | Why |
+| --- | --- |
+| `factory` | the orchestrator: setup check, intake, triage, next command |
+| `software-factory` | terms and rules every Station follows |
+| `setup-agent-skills` | per-repo issue tracker and domain docs config |
+| `grilling` | the interview the grill skills run |
+| `grill-me` | greenfield grilling |
+| `grill-with-docs` | brownfield grilling, updates `CONTEXT.md` and ADRs as it goes |
+| `domain-modeling` | glossary and ADR format for `grill-with-docs` |
+| `to-spec` | conversation → spec on the tracker |
+| `to-tickets` | spec → vertical-slice tickets with blocking edges |
+| `implement` | S route: one change, test-first, reviewed |
+| `tdd` | red → green at the agreed seams |
+| `implement-spec` | M/L route: tickets in parallel worktrees, integration gate |
+| `implementer` | agent: one ticket per worktree |
+| `resolving-merge-conflicts` | implementer and merger conflicts |
+| `code-review` | Standards and Spec axes |
+| `review-spec` | agent: Spec axis |
+| `review-standards` | agent: Standards axis |
+| `qa` | agent: QA pre-check and manual QA support |
+| `pr` | push, open or update the PR/MR with its description |
+| `verify-change` | verify the pushed PR/MR against ticket, spec and the running app |
+| `address-review` | answer a reviewer's comments (GitHub or GitLab) |
+| `retro` | feed findings back into the Stations |
+| `writing-for-agents` | style guide `retro` writes Station changes with |
+| `design-patterns` | structure check before implementing |
+| `clean-code` | Standards axis baseline |
+| `git-workflow` | branch and PR/MR title conventions |
+<!-- BUNDLE:factory:END -->
+
+Plus `git`, and `gh` or `glab` authenticated for the repo's host. `/factory`
+checks all of it on every run and prints the command for anything missing.
 
 ## Catalog contents
 

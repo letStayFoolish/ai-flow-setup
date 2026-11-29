@@ -13,7 +13,7 @@ A change is **verified** when it passes three **gates** against exactly the comm
 2. **Ticket** — every requirement of the task is resolved.
 3. **Live QA** — the change was exercised in a running app: through the UI when it has one, through its API otherwise.
 
-Each gate ends in a verdict backed by evidence. Reading code proves gates 1–2; only execution proves gate 3. Report in Serbian, technical terms and identifiers in English, every code reference as a full repo path with a line.
+Each gate ends in a verdict backed by evidence. Reading code proves gates 1–2; only execution proves gate 3. Report in the developer's language (their `CLAUDE.md`; English when it names none), technical terms and identifiers in English, every code reference as a full repo path with a line.
 
 ## 1. Resolve the pushed change
 
@@ -27,10 +27,10 @@ Each gate ends in a verdict backed by evidence. Reading code proves gates 1–2;
 
 ## 2. Collect the requirements
 
-- **Ticket** — key from the branch name, MR/PR title or description. Jira via Atlassian MCP; GitHub/GitLab issues via `docs/agents/issue-tracker.md`. Take its acceptance criteria; a ticket without explicit criteria gets them derived from its text, each marked _inferred_.
-- **Spec** — the PRD linked from the ticket or MR/PR, or the spec under the location `docs/agents/issue-tracker.md` names.
+- **Ticket** — in a Line, `~/.claude/lines/<line>/ticket.md`. Otherwise the key or number from the branch name, MR/PR title or description, fetched the way the repo's `issue-tracker.md` says (its pointer is in the `## Agent skills` section of `CLAUDE.md`/`AGENTS.md`, default `docs/agents/`). Take its acceptance criteria; a ticket without explicit criteria gets them derived from its text, each marked _inferred_.
+- **Spec** — the PRD linked from the ticket or MR/PR, or the spec under the location `issue-tracker.md` names.
 
-Number every item and keep the source line it came from. A source you cannot find: ask the developer once; still none → that gate is `SKIPPED — nema izvora`. When ticket and spec are one document, run them as one gate and say so.
+Number every item and keep the source line it came from. A source you cannot find: ask the developer once; still none → that gate is `SKIPPED — no source`. When ticket and spec are one document, run them as one gate and say so.
 
 **Done when:** each available source is a numbered list, every item quoting its source line.
 
@@ -90,7 +90,7 @@ The developer does manual QA next. Hand them a **brief** in the chat, under 15 l
 - what the change does for the user, one sentence;
 - how to run it: start command, URL or endpoint, test data or credentials used;
 - where to look: screens or endpoints, in the order worth checking;
-- the _Za ručnu proveru_ items from the report;
+- the _Manual checks_ items from the report;
 - the report path, for the evidence.
 
 **Done when:** the brief is in the chat and points to the saved report.
@@ -101,19 +101,19 @@ The developer does manual QA next. Hand them a **brief** in the chat, under 15 l
 # Verify: <ticket key> — <MR/PR title>
 `$HEAD` <short sha> · base <short sha> · surface: UI | API | UI+API
 
-**Verdict: VERIFIED | NOT VERIFIED** — <one line: what blocks, or "sve tri kapije prolaze">
+**Verdict: VERIFIED | NOT VERIFIED** — <one line: what blocks, or "all three gates pass">
 
 ## Gate 1 — Spec
-| # | Zahtev (citat) | Verdict | Dokaz |
+| # | Requirement (quote) | Verdict | Evidence |
 
 ## Gate 2 — Ticket
-| # | Acceptance criterion (citat) | Verdict | Dokaz |
+| # | Acceptance criterion (quote) | Verdict | Evidence |
 
 ## Gate 3 — Live QA
-| # | Case | Surface | Result | Dokaz |
+| # | Case | Surface | Result | Evidence |
 
 ## Scope creep
-## Za ručnu proveru
+## Manual checks
 Cases left to the developer's judgement (visual/UX, anything not tool-drivable).
 
 ## Fix rounds
@@ -121,3 +121,7 @@ Cases left to the developer's judgement (visual/UX, anything not tool-drivable).
 ```
 
 The report is complete when every item from step 2 and every screen/endpoint from step 4 appears with a verdict and evidence. It stays local; the developer decides what goes on the MR/PR.
+
+## In a Line
+
+The branch has `~/.claude/lines/<line>/line.md` → append every **broken** and **gap** item to `findings.md` there (format in `~/.claude/docs/software-factory.md`), tick `/verify-change` in `line.md`, and end with `Next: hand over — mark the PR/MR ready for review (gh pr ready / glab mr update --ready), then /factory` when VERIFIED, or the fix loop's next step when not.

@@ -1,6 +1,6 @@
 {
   "name": "ai-flow-setup",
-  "version": "0.4.3",
+  "version": "0.5.0",
   "description": "Pull your Claude Code AI-flow (CLAUDE.md, rules, skills, commands) into any project or machine via npx, with safe diff-based merging.",
   "type": "module",
   "license": "MIT",
@@ -17,7 +17,7 @@
     "catalog"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && mkdir -p dist/generated && cp src/generated/catalog.json dist/generated/catalog.json",
+    "build": "tsc -p tsconfig.json && mkdir -p dist/generated && cp src/generated/catalog.json src/generated/bundles.json dist/generated/",
     "catalog:build": "tsx scripts/build-catalog.ts",
     "dev": "tsx src/cli.ts",
     "prepublishOnly": "npm run catalog:build && npm run build"

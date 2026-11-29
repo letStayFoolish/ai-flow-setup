@@ -5,6 +5,10 @@ import { globalDestPath, globalSkillDestPath, projectDestPath, projectSkillDestP
 
 const CATALOG_ROOT = join(process.cwd(), "catalog");
 const OUT_FILE = join(process.cwd(), "src", "generated", "catalog.json");
+const BUNDLES_FILE = join(process.cwd(), "src", "generated", "bundles.json");
+const BUNDLE_DOCS = [join(process.cwd(), "README.md"), join(process.cwd(), "docs", "software-factory-guide.md")];
+const REQUIRES_FILE = "REQUIRES.md";
+const INSTALL_COMMAND = "npx github:letStayFoolish/ai-flow-setup";
 const RULES_DIR = join(CATALOG_ROOT, "global", "rules");
 const CLAUDE_MD = join(CATALOG_ROOT, "global", "CLAUDE.md");
 const RULES_INDEX_START = "<!-- RULES-INDEX:START -->";
@@ -108,10 +112,71 @@ function syncRulesIndex(): void {
   console.log(`catalog:build — synced Rules Index (${rows.length} rules) in ${relative(process.cwd(), CLAUDE_MD)}`);
 }
 
+type Requirement = { name: string; purpose: string };
+
+// A skill with a REQUIRES.md becomes an install bundle named after the skill:
+// every `- \`name\` — purpose` line under its "## Catalog" heading.
+function parseRequirements(contents: string): Requirement[] {
+  const section = contents.split(/^## /m).find((part) => part.startsWith("Catalog"));
+  if (!section) return [];
+  return [...section.matchAll(/^- `([^`]+)`\s*(?:—\s*(.*))?$/gm)].map((match) => ({
+    name: match[1],
+    purpose: (match[2] ?? "").trim(),
+  }));
+}
+
+function buildBundles(catalog: CatalogEntry[]): Map<string, Requirement[]> {
+  const bundles = new Map<string, Requirement[]>();
+  for (const entry of catalog) {
+    if (entry.type !== "skill" || !entry.sourcePath.endsWith(`/${REQUIRES_FILE}`)) continue;
+    const skillName = entry.destPath.split("/").slice(-2)[0];
+    bundles.set(skillName, parseRequirements(readFileSync(entry.sourcePath, "utf8")));
+  }
+  return bundles;
+}
+
+function bundleBlock(name: string, requirements: Requirement[]): string {
+  const rows = requirements.map(({ name: entry, purpose }) => `| \`${entry}\` | ${purpose} |`);
+  return ["```bash", `${INSTALL_COMMAND} ${name}`, "```", "", "Installs:", "", "| Entry | Why |", "| --- | --- |", ...rows].join("\n");
+}
+
+function syncBundleDocs(bundles: Map<string, Requirement[]>): void {
+  for (const doc of BUNDLE_DOCS.filter((path) => existsSync(path))) {
+    let contents = readFileSync(doc, "utf8");
+    for (const [name, requirements] of bundles) {
+      const start = `<!-- BUNDLE:${name}:START -->`;
+      const end = `<!-- BUNDLE:${name}:END -->`;
+      const pattern = new RegExp(`${start}[\\s\\S]*?${end}`);
+      contents = contents.replace(pattern, `${start}\n${bundleBlock(name, requirements)}\n${end}`);
+    }
+    writeFileSync(doc, contents);
+  }
+}
+
+function assertBundlesResolve(catalog: CatalogEntry[], bundles: Map<string, Requirement[]>): void {
+  const known = new Set(
+    catalog.map((entry) =>
+      entry.type === "skill" ? entry.destPath.split("/").slice(-2)[0] : entry.destPath.split("/").pop()!.replace(/\.md$/, ""),
+    ),
+  );
+  for (const [name, requirements] of bundles) {
+    const missing = requirements.filter((requirement) => !known.has(requirement.name)).map((r) => r.name);
+    if (missing.length > 0) throw new Error(`catalog:build — bundle "${name}" requires entries not in the catalog: ${missing.join(", ")}`);
+  }
+}
+
 const catalog: CatalogEntry[] = [...buildScope("global"), ...buildScope("project")];
+const bundles = buildBundles(catalog);
+assertBundlesResolve(catalog, bundles);
 
 mkdirSync(join(process.cwd(), "src", "generated"), { recursive: true });
 writeFileSync(OUT_FILE, JSON.stringify(catalog, null, 2) + "\n");
+writeFileSync(
+  BUNDLES_FILE,
+  JSON.stringify(Object.fromEntries([...bundles].map(([name, reqs]) => [name, reqs.map((r) => r.name)])), null, 2) + "\n",
+);
 syncRulesIndex();
+syncBundleDocs(bundles);
+console.log(`catalog:build — wrote ${bundles.size} bundle(s) to ${relative(process.cwd(), BUNDLES_FILE)}`);
 
 console.log(`catalog:build — wrote ${catalog.length} entries to ${relative(process.cwd(), OUT_FILE)}`);

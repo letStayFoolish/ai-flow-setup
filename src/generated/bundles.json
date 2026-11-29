@@ -1,0 +1,30 @@
+{
+  "factory": [
+    "factory",
+    "software-factory",
+    "setup-agent-skills",
+    "grilling",
+    "grill-me",
+    "grill-with-docs",
+    "domain-modeling",
+    "to-spec",
+    "to-tickets",
+    "implement",
+    "tdd",
+    "implement-spec",
+    "implementer",
+    "resolving-merge-conflicts",
+    "code-review",
+    "review-spec",
+    "review-standards",
+    "qa",
+    "pr",
+    "verify-change",
+    "address-review",
+    "retro",
+    "writing-for-agents",
+    "design-patterns",
+    "clean-code",
+    "git-workflow"
+  ]
+}
