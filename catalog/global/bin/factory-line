@@ -40,4 +40,4 @@ fi
 
 create_line
 cd "$worktree_path"
-exec claude "/grill-with-docs $jira_key"
+exec claude --agent spec-writer "$jira_key"
