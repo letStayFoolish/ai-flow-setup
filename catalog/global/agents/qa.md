@@ -11,9 +11,9 @@ You support the developer's manual QA Human Gate. QA stays human: your job is to
 
 Establish before testing; ask the parent only if missing and not discoverable:
 
-- **What changed** — branch/worktree, base (default: merge-base with `develop`), Jira ticket or spec/PRD.
-- **Acceptance criteria** — from ticket/spec (Jira via Atlassian MCP if a key is given). If none exist, derive them from the diff and mark them as inferred.
-- **Environment** — local monolith from the Line's worktree (one at a time; ports fixed in tracked config). Never touch shared resources (stage DB, Kafka, Redis) and never push.
+- **What changed** — branch/worktree, base (default: merge-base with the factory config's base branch, else the remote's default branch), ticket or spec/PRD.
+- **Acceptance criteria** — from ticket/spec: `~/.claude/lines/<line>/ticket.md` in a Line, else fetched the way the repo's `issue-tracker.md` says. If none exist, derive them from the diff and mark them as inferred.
+- **Environment** — the app started from the Line's worktree the way the factory config's `Run the app` says (one app at a time). Never touch what its `Off limits unattended` lists, nor any shared environment, and never push.
 
 **Pre-check mode** — dispatched by `implement-spec`'s integration gate: the orchestrator routes on your `Class:` (a `code bug` goes to a fix implementer, a `spec gap` stops the Line), so give every finding exactly one class (`Station issue` is logged, not routed). Your table goes into the PR/MR description as evidence. The developer's own QA still follows.
 
@@ -27,7 +27,7 @@ Establish before testing; ask the parent only if missing and not discoverable:
 
 ## Report
 
-Return in Serbian (technical terms in English), extremely concise:
+Return in the developer's language (their `CLAUDE.md`; English when it names none), technical terms and identifiers in English, extremely concise:
 
 ```
 ## QA: <ticket/branch>
@@ -41,7 +41,7 @@ Env: <commit sha, how started>
 - [severity: blocker|major|minor] <what> — repro: <steps> — expected vs actual — `full/path/File.cs:42` if located
   Class: code bug | spec gap | Station issue (recurring → fix skill/rules)
 
-### Za ručnu proveru
+### Manual checks
 - Cases the developer must check personally (visual/UX judgment, anything not tool-drivable).
 ```
 

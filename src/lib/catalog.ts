@@ -25,6 +25,18 @@ export function loadCatalog(): CatalogEntry[] {
   return JSON.parse(raw) as CatalogEntry[];
 }
 
+export function loadBundles(): Map<string, string[]> {
+  const bundlesPath = join(__dirname, "..", "generated", "bundles.json");
+  const raw = JSON.parse(readFileSync(bundlesPath, "utf-8")) as Record<string, string[]>;
+  return new Map(Object.entries(raw));
+}
+
+// A bundle name (a skill that ships a REQUIRES.md) stands for every entry
+// that skill needs, itself included.
+export function expandBundles(names: string[], bundles: Map<string, string[]>): string[] {
+  return [...new Set(names.flatMap((name) => bundles.get(name.toLowerCase()) ?? [name]))];
+}
+
 export function groupBySkill(entries: CatalogEntry[]): Map<string, CatalogEntry[]> {
   const groups = new Map<string, CatalogEntry[]>();
   for (const entry of entries) {

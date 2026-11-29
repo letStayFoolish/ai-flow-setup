@@ -147,3 +147,13 @@ Follow the standard `type: short imperative description` format (`feat`,
 `fix`, `chore`, `docs`, `refactor`). Always stage `src/generated/catalog.json`
 together with the `catalog/` change that produced it — a catalog change
 without a rebuilt manifest is an incomplete commit.
+
+## Bundles
+
+A skill that ships a `REQUIRES.md` becomes an install bundle named after the
+skill: `npx github:letStayFoolish/ai-flow-setup factory` installs every entry
+listed under its `## Catalog` heading. `catalog:build` fails when a listed
+name isn't in the catalog, writes `src/generated/bundles.json`, and rewrites
+every `<!-- BUNDLE:<name>:START -->…END -->` block in `README.md` and
+`docs/software-factory-guide.md` from the same list — edit `REQUIRES.md`,
+never those blocks.

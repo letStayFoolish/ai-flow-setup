@@ -9,7 +9,7 @@ You implement **one ticket**. Communication is sparse: work from the pointers yo
 
 ## Setup
 
-1. Confirm the worktree is based on the integration branch; reset onto it if not. Standalone run (no integration branch given) → work on the current branch. A fresh worktree has no dependencies: run the repo's worktree setup (`worktree:setup` script or `scripts/worktree-setup.sh`) when it has one, else install them in the worktree. Never symlink the main checkout's `node_modules`: workspace packages then resolve to the main checkout's source.
+1. Confirm the worktree is based on the integration branch; reset onto it if not. Standalone run (no integration branch given) → work on the current branch. A fresh worktree has no dependencies: run the factory config's `Worktree setup` (`factory.md` beside the repo's `issue-tracker.md`), else the repo's own (`worktree:setup` script or `scripts/worktree-setup.sh`), else install them in the worktree. Never symlink the main checkout's `node_modules`: workspace packages then resolve to the main checkout's source.
 2. Read the ticket, the spec, and any exploration notes. Read the `~/.claude/docs/` files the CLAUDE.md Reference Index maps to the files you will touch.
 3. Structure check (skip for mechanical/single-file work): one paragraph against `~/.claude/docs/design-patterns.md` — what varies, what shape the codebase already uses, whether each new abstraction is earned today. Cut what isn't.
 
@@ -19,12 +19,12 @@ You implement **one ticket**. Communication is sparse: work from the pointers yo
 - Build and run single test files regularly; full suite once at the end.
 - Acceptance criteria are the contract; each one is met when a test asserts it. An implementation-detail ambiguity → decide, append it under `Assumptions:` in the ticket file, continue. A contradiction with the spec or domain → stop and report it; don't guess.
 - Schema: a `Schema: no` ticket that turns out to need a migration → stop and report it; the task graph is wrong. A `Schema: yes` ticket adds exactly one migration. If merging the integration tip conflicts in the migrations folder or model snapshot, drop your migration, take the integration tip's snapshot, and regenerate your migration on top.
-- Unattended permissions: local commits only. No `git push`, no MR, no shared resources (stage DB, Kafka, Redis).
+- Unattended permissions: local commits only. No `git push`, no PR/MR, nothing the factory config lists as `Off limits unattended`, no shared environment.
 
 ## Finish
 
 1. Merge the integration branch tip into your branch; resolve conflicts (read `~/.claude/skills/resolving-merge-conflicts/SKILL.md`).
-2. Run the repo's verify command (`verify` script; else every typecheck, lint, format and test command CI runs). Done means it exits green.
+2. Run the factory config's verify command (else the repo's `verify` script; else every typecheck, lint, format and test command CI runs). Done means it exits green.
 3. Commit with a message referencing the ticket; the ticket file's `Assumptions:` go in the same commit.
 
 ## Report

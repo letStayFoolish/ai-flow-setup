@@ -2,7 +2,7 @@
 import { Command } from "commander";
 import * as clack from "@clack/prompts";
 import { detectGlobalSetup } from "./lib/detect.js";
-import { loadCatalog, packageVersion, resolveNames } from "./lib/catalog.js";
+import { expandBundles, loadBundles, loadCatalog, packageVersion, resolveNames } from "./lib/catalog.js";
 import { skillNameFromDestPath } from "./lib/paths.js";
 import { selectEntries } from "./lib/prompts.js";
 import { installEntries } from "./lib/install.js";
@@ -25,7 +25,7 @@ async function resolveSelection(catalog, names) {
         ].join("\n"), "ai-flow-setup");
         return selectEntries(catalog);
     }
-    const { matched, unmatched, ambiguous } = resolveNames(catalog, names);
+    const { matched, unmatched, ambiguous } = resolveNames(catalog, expandBundles(names, loadBundles()));
     for (const name of unmatched)
         clack.log.error(`no match for "${name}"`);
     for (const { name, candidates } of ambiguous) {
