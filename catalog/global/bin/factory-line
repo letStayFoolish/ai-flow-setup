@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-readonly USAGE="usage: factory-line <feature|fix|refactor|chore|docs> <JIRA-KEY>-<short-kebab-desc>"
+readonly USAGE="usage: factory-line <feature|fix|refactor|chore|docs> <JIRA-KEY>-<short-kebab-desc> [ticket-file]"
 readonly BASE_BRANCH="${FACTORY_BASE_BRANCH:-develop}"
 read -r -a SUBMODULES <<< "${FACTORY_SUBMODULES:-vendor/claude-shared IwsServer/paho.mqtt.m2mqtt}"
 readonly SUBMODULES
@@ -11,9 +11,10 @@ fail() {
   exit 1
 }
 
-[ $# -eq 2 ] || fail "$USAGE"
+[ $# -eq 2 ] || [ $# -eq 3 ] || fail "$USAGE"
 readonly branch_type=$1
 readonly line_name=$2
+readonly ticket_file=${3:-}
 
 case $branch_type in
   feature|fix|refactor|chore|docs) ;;
@@ -22,6 +23,8 @@ esac
 
 jira_key=$(echo "$line_name" | grep -oE '^[A-Z]+-[0-9]+') || fail "$USAGE"
 readonly jira_key
+
+[ -z "$ticket_file" ] || [ -r "$ticket_file" ] || fail "cannot read ticket file: $ticket_file"
 
 repo_root=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
 readonly repo_root
@@ -33,11 +36,21 @@ create_line() {
   git -C "$worktree_path" submodule update --init "${SUBMODULES[@]}"
 }
 
+spec_writer_prompt() {
+  if [ -z "$ticket_file" ]; then
+    echo "$jira_key"
+    return
+  fi
+  printf '%s\n\nTicket text, passed by the developer (use it instead of fetching from Jira):\n\n%s\n' \
+    "$jira_key" "$(cat "$ticket_file")"
+}
+
 if [ -d "$worktree_path" ]; then
   cd "$worktree_path"
   exec claude
 fi
 
+prompt=$(spec_writer_prompt)
 create_line
 cd "$worktree_path"
-exec claude --agent spec-writer "$jira_key"
+exec claude --agent spec-writer "$prompt"

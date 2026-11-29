@@ -51,8 +51,19 @@ factory-line feature IWS-1234-alarm-ack-timeout
 
 Creates the worktree `.claude/worktrees/IWS-1234-alarm-ack-timeout` on
 `feature/IWS-1234-alarm-ack-timeout` off `origin/develop` and starts
-`spec-writer` on the Jira key. Running the same command again reopens a
-session in the existing worktree.
+`spec-writer` on the Jira key, which fetches the ticket through the Atlassian
+MCP. Running the same command again reopens a session in the existing
+worktree.
+
+No Atlassian MCP / Jira API token? Paste the ticket into a file and pass it
+as a third argument — `spec-writer` uses that text instead of Jira:
+
+```bash
+factory-line feature IWS-1234-alarm-ack-timeout ~/tickets/IWS-1234.md
+```
+
+The same works without `factory-line`:
+`claude --agent spec-writer "IWS-1234 $(cat ~/tickets/IWS-1234.md)"`.
 
 Then, in that worktree:
 
@@ -133,6 +144,7 @@ code. Then add the change to the `→ Station changes` column.
 |---|---|
 | `no match for "<name>"` | name is not in the catalog (e.g. `pr-writer`, removed). Drop it from the list. |
 | an old agent still shows up | the installer doesn't delete — `rm` the file under `~/.claude/agents/` |
+| `spec-writer` can't reach Jira | pass the ticket text as a file: `factory-line <type> <name> <ticket-file>` |
 | `/spec-writer` does nothing | it's an agent: `claude --agent spec-writer` |
 | `has-pending-model-changes` fails after a merge | two migrations raced the model snapshot; the implementer drops its own migration, takes the tip snapshot and regenerates |
 | Line stopped after two fix rounds | read the gate report; usually a spec gap — decide it, then rerun `/implement-spec` |

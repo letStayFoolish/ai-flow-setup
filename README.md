@@ -76,8 +76,10 @@ factory-line fix IWS-1234-alarm-ack-timeout
 The first run fetches the base branch, creates the worktree
 `.claude/worktrees/<name>` on `<type>/<name>` (no upstream), initializes
 submodules, and opens `claude --agent spec-writer <JIRA-KEY>`, which sizes
-the task first. Later runs
-open a fresh session in the existing worktree. Override defaults with
+the task first. An optional
+third argument is a file with the ticket text, used instead of fetching it
+from Jira (no Atlassian MCP needed). Later runs open a fresh session in the
+existing worktree. Override defaults with
 `FACTORY_BASE_BRANCH` (default `develop`) and `FACTORY_SUBMODULES`
 (space-separated paths). Requires git ≥ 2.31.
 

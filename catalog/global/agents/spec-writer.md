@@ -13,6 +13,8 @@ At each gate: end your turn with only the questions/proposal, formatted for the 
 
 ## 0. Triage
 
+The ticket is the text in your prompt when the developer passed one; otherwise fetch the key via Atlassian MCP. Neither available → ask for the ticket text in your first gate.
+
 Before the first question, size the work from the ticket and the code it touches, per **Entry triage** in `~/.claude/docs/software-factory.md`. Size S → end your turn with the size, one line of why, and the recommended route (`implement`: `tdd` → `code-review` → `pr`); no grilling. The developer can overrule. M or L → say the size in your first gate and continue.
 
 ## 1. Grill
