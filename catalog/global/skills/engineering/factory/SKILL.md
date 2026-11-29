@@ -22,7 +22,7 @@ Read [REQUIRES.md](REQUIRES.md).
 Find the config the way other skills do: the `## Agent skills` section of `CLAUDE.md`/`AGENTS.md` points to it; no pointer → `docs/agents/`.
 
 - No issue tracker or domain docs config → stop: `Next: /setup-agent-skills`, then `/factory` again. A team that only pastes ticket text still picks a tracker for specs and tickets (local markdown is fine).
-- No factory config (`factory.md` beside `issue-tracker.md`) → draft it from [FACTORY-CONFIG.md](FACTORY-CONFIG.md), confirm with the developer line by line, write it, add its pointer to the `## Agent skills` section, and tell the developer to commit both on the base branch.
+- No factory config (`factory.md` beside `issue-tracker.md`) → draft it from [FACTORY-CONFIG.md](FACTORY-CONFIG.md), confirm with the developer line by line, write it, add its pointer to the `## Agent skills` section, and tell the developer to commit both on the base branch. A config missing a line the template has (it predates it) → draft only that line, confirm it, add it.
 
 ## 3. Status or intake
 
@@ -36,18 +36,21 @@ The current branch has `~/.claude/lines/<line>/line.md` → **status** (step 6).
    - Pasted text → use it.
    - Can't fetch it (no MCP, no auth) → ask the developer to paste it. Never reconstruct a ticket from its title.
 2. **Size it** per **Entry triage** in `software-factory.md`, from the ticket and the code it touches: **S**, **M** or **L**, one line of why. Brownfield (code or `CONTEXT.md` exists in the area) → grilling is `/grill-with-docs`; greenfield → `/grill-me`.
-3. **WIP limit** per `software-factory.md` — full → say which Lines block it, stop.
-4. **Gate** — present size, why, and the route as its command list (step 5). Wait for the developer to confirm or overrule. Never start a Line on your own sizing.
+3. **Already taken?** The ticket is in the state the config's `Claim ticket` moves it to (e.g. labelled `agent-in-progress`), or another `line.md` points to it → say who has it, stop.
+4. **WIP limit** per `software-factory.md` — full → say which Lines block it, stop.
+5. **Gate** — present size, why, and the route as its command list (step 5). Wait for the developer to confirm or overrule. Never start a Line on your own sizing.
 
 ## 5. Start the Line
 
 1. Name it `<type>/<key>-<short-kebab>` (`feature`, `fix`, `refactor`, `chore`, `docs`; no key → just the kebab).
 2. `git fetch origin <base>`; `git worktree add --no-track -b <branch> .claude/worktrees/<key>-<short-kebab> origin/<base>`; make sure `.claude/worktrees/` is ignored (`.git/info/exclude`); run the config's worktree setup inside it; switch the session into it (EnterWorktree with `path`).
-3. Write `~/.claude/lines/<line>/ticket.md` (the ticket text, its source on the first line) and `line.md`:
+3. Run the config's `Claim ticket` with the ticket's number/key (skip for pasted text or `none`), so nothing else picks it up.
+4. Write `~/.claude/lines/<line>/ticket.md` (the ticket text, its source on the first line) and `line.md`:
 
 ```md
 # Line: <branch>
 Ticket: <URL/key/file/"pasted"> → ~/.claude/lines/<line>/ticket.md
+Ticket id: <number/key the tracker commands take, or none>
 Size: <S|M|L> — <why>
 Worktree: <absolute path>
 Status: active
@@ -68,7 +71,7 @@ Routes (each line is one command the developer types; `<ticket>` = the `ticket.m
 
 A reviewer returns the PR/MR with comments → insert `/address-review <PR/MR>` before `/verify-change`.
 
-4. `Next: <first command>`.
+5. `Next: <first command>`.
 
 ## 6. Status
 
@@ -80,7 +83,7 @@ Read `line.md`. Tick each step whose evidence exists, then name the first untick
 | `/to-spec` | the spec exists where `issue-tracker.md` publishes specs |
 | `/to-tickets` | tickets exist and point to the spec |
 | `/implement` / `/implement-spec` | commits ahead of base on the Line branch; for a Line, `qa-precheck.md` exists |
-| `/pr` | `gh pr view` / `glab mr view` finds the PR/MR |
+| `/pr` | `gh pr view` / `glab mr view` finds the PR/MR; the ticket not yet in the `Ticket in review` state → run that command now |
 | review + QA | PR/MR approved, or the developer says so; returned with comments → insert `/address-review` |
 | `/verify-change` | its report in this Line's sessions, or the developer says so |
 | `/retro` | `line.md` `Status: done` |
@@ -91,5 +94,5 @@ Before the next command, check `~/.claude/factory-log.md` and every `~/.claude/l
 
 ## Rules
 
-- Write only `~/.claude/lines/` files, the factory config, and the worktree. Stations own everything else.
+- Write only `~/.claude/lines/` files, the factory config, the worktree, and the ticket's state through the config's commands. Stations own everything else.
 - Report in the developer's language per their `CLAUDE.md`; shared artifacts stay English.

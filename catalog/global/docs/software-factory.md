@@ -20,6 +20,7 @@ Applies to any repo, tracker (GitHub/GitLab issues, Jira, local markdown, pasted
 - **Schema ownership** — every ticket carries `Schema: yes|no` (`implement-spec` infers it when missing). Schema tickets form one `blocked by` chain and never run in parallel; each adds exactly one migration. Parallel migrations collide in the model snapshot.
 - **Integration gate** — after the last merge, before the PR/MR: full verify, migrations applied/rolled back/re-applied on the config's disposable database, `code-review` against the spec, `qa` pre-check against the spec's acceptance criteria. At most two fix rounds; then the Line stops.
 - **Push + PR/MR** — the developer runs `/pr`: it pushes and opens a draft PR/MR on the repo's host with the description posted on it. No local `PR.md`.
+- **Ticket state** — the tracker follows the Line: `/factory` claims the ticket when the Line starts, `/pr` moves it to review, through the config's `Claim ticket` / `Ticket in review` commands. A claimed ticket is never started twice.
 - **QA pre-check before human review** — the developer reviews a PR/MR that already runs. The `qa` pre-check doesn't replace the developer's QA Human Gate; it shortens it.
 - **WIP limit** — max 2 active Lines and max 2 finished Lines waiting for QA/review; no new Line starts while the QA queue is full. Raise only after measuring.
 - **Unattended ambiguity** — implementation detail: record under `Assumptions:` in the ticket and continue. Contradiction with spec or domain: stop the Line and ask.

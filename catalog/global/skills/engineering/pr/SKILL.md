@@ -55,7 +55,7 @@ The deliverable is the description on the PR/MR itself, not a local file.
 4. **None exists** → create it as a draft: base from the factory config (`factory.md` beside the repo's `issue-tracker.md`), else `develop` when the remote has it, else the default branch; title per `~/.claude/docs/git-workflow.md`; `Closes`/ticket key in the body when the tracker uses it. `gh pr create --draft --base <base> --title <t> --body-file <tmp>` / `glab mr create --draft --target-branch <base> --title <t> --description "$(cat <tmp>)"`.
 5. Write the body to a temp file outside the repo (`mktemp`), never into the working tree.
 
-Done when the PR/MR description holds every template section filled in (Review Guide only for a Line). Reply with the PR/MR URL. In a Line (`~/.claude/lines/<line>/line.md` exists, `<line>` = branch name with `/` → `-`) tick `/pr` in `line.md` and end with `Next: review + QA, then /verify-change`.
+Done when the PR/MR description holds every template section filled in (Review Guide only for a Line). Reply with the PR/MR URL. In a Line (`~/.claude/lines/<line>/line.md` exists, `<line>` = branch name with `/` → `-`) run the factory config's `Ticket in review` command with `line.md`'s `Ticket id` (skip when either is `none`), tick `/pr` in `line.md`, and end with `Next: review + QA, then /verify-change`.
 
 ## Sections
 
