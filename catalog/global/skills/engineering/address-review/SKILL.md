@@ -34,6 +34,8 @@ For each thread, read the code at the referenced position plus its callers/tests
 - `keep` — the claim is wrong, out of scope, or a trade-off we keep; state the reason with evidence (file:line, convention, ticket scope). An out-of-scope smell becomes a proposed follow-up ticket.
 - `question` — the comment is ambiguous or a question; draft the clarifying question or the answer.
 
+A **design comment** (how something is structured, not a local defect) gets a `fix` only after you quote each of its points and name, per point, the smallest change to existing code that satisfies it — starting with mechanisms the code already has (e.g. an existing guard or `force` flag). A new type, class or public method needs the reviewer's words that call for it; a reviewer who says "too complicated" is answered by removing code.
+
 Done when every thread has a verdict backed by evidence you actually read — no verdict rests on the comment text alone.
 
 Present the plan to me as a table: `#`, reviewer, file:line, comment summary, verdict, change / reason. Then **stop and wait for my approval**. I may flip verdicts; the approved table is the contract for step 3.
