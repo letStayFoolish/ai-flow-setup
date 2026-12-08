@@ -9,33 +9,36 @@ This repo has two parts:
 
 ## Layout
 
-Nothing below is new except the two lines marked `(new)` — everything else in
-`catalog/` is unchanged.
-
 ```
 catalog/
-├── global/                             → installs under ~/.claude/
+├── global/                              → installs under ~/.claude/
+│   ├── CLAUDE.md
+│   ├── agents/<name>.md
+│   ├── docs/<name>.md
 │   └── skills/
-│       ├── dotnet/<name>/SKILL.md      (new) organizational category, .NET-specific
-│       └── engineering/<name>/SKILL.md (new) organizational category, general dev workflow
+│       ├── engineering/<name>/SKILL.md  organizational category, general dev workflow
+│       ├── iws/<name>/SKILL.md          organizational category, IWS team conventions
+│       └── <name>/SKILL.md              a skill with no category is fine too
 └── project/                             → installs into the target project root
+    ├── CLAUDE.md
+    ├── CONTEXT-MAP.md
     └── skills/
-        └── iws/<name>/SKILL.md         (new) installs into ./.claude/skills/<name>/,
-                                               not ~/.claude — only meant for whichever
-                                               project you run the CLI in
+        └── iws/<name>/SKILL.md          installs into ./.claude/skills/<name>/,
+                                         not ~/.claude — only meant for whichever
+                                         project you run the CLI in
 ```
 
 The destination path is derived from the file's path relative to its scope
-folder — e.g. `catalog/global/rules/foo.md` → `~/.claude/rules/foo.md`,
+folder — e.g. `catalog/global/docs/clean-code.md` → `~/.claude/docs/clean-code.md`,
 `catalog/project/CLAUDE.md` → `./CLAUDE.md`.
 
-**Skills are the exception.** Category folders under `skills/` (`dotnet/`,
-`engineering/`, `iws/`, or any new one) exist purely to keep the source tree
+**Skills are the exception.** Category folders under `skills/` (`engineering/`,
+`iws/`, or any new one) exist purely to keep the source tree
 browsable — the build script finds each skill's root by locating the nearest
 ancestor directory containing `SKILL.md`, and flattens the category out of
-the install path. So `catalog/global/skills/dotnet/review-dotnet/SKILL.md`
-still installs to `~/.claude/skills/review-dotnet/SKILL.md`, not
-`~/.claude/skills/dotnet/review-dotnet/SKILL.md`. A skill can live directly
+the install path. So `catalog/global/skills/engineering/code-review/SKILL.md`
+still installs to `~/.claude/skills/code-review/SKILL.md`, not
+`~/.claude/skills/engineering/code-review/SKILL.md`. A skill can live directly
 under `skills/` with no category at all — both are valid.
 
 **Scope decides where a skill installs, not the category.** A skill under
@@ -57,7 +60,7 @@ company-internal review skills tied to that repo's own conventions).
 1. Create `<skill-name>/SKILL.md` (plus any supporting files, same layout it
    has in `~/.claude/skills/<name>/`) under:
    - `catalog/global/skills/` (optionally inside a category folder like
-     `dotnet/` or `engineering/`) for a machine-wide skill, or
+     `engineering/` or `iws/`) for a machine-wide skill, or
    - `catalog/project/skills/` (optionally inside a category folder like
      `iws/`) for a skill that only belongs in one specific project.
 2. Run `npm run catalog:build && npm run build`.

@@ -1,6 +1,6 @@
 ---
 name: diff-brief
-description: One-page brief on what a change actually does — behaviour deltas anchored to code, test coverage per delta, merge danger. Markdown for the MR, HTML for you. Use when a diff lands that you must understand and own before pushing or approving.
+description: One-page brief on what a change actually does — behaviour deltas anchored to code, test coverage per delta, merge danger, and a reading order for walking the code yourself. Markdown for the MR, HTML for you. Use when a diff lands that you must understand and own before pushing or approving, or before you read an MR line by line.
 disable-model-invocation: true
 argument-hint: "[commit | MR/PR link] [spec path] [--no-open] [--md-only]"
 ---
@@ -34,7 +34,7 @@ Human-initiated only. Output feeds `~/.claude/skills/pr/SKILL.md` — one pass o
 
 ## Using this skill
 
-**When to reach for it.** A diff landed that you must understand and own — yours from an agent, or a colleague's MR. It answers *what actually changed and what do I check*. It is not the gate-to-merge verdict (`code-review`), not a teaching pass (`review-to-learn`), and not the PR body (`pr`). One diff, one skill: if you ran `diff-brief`, feed its output to `pr` rather than running `pr` over the same diff again.
+**When to reach for it.** A diff landed that you must understand and own — yours from an agent, or a colleague's MR. It answers *what actually changed and what do I check*. It is not the gate-to-merge verdict (`code-review`), not a teaching pass (`review-to-learn`), and not the PR body (`pr`). It also replaces the former `review-primer`: the reading order in step 8 is the map to read before walking the MR code yourself. One diff, one skill: if you ran `diff-brief`, feed its output to `pr` rather than running `pr` over the same diff again.
 
 **The exit criterion is not "I read the document".** It is: brief read **and** every `Proveri ručno` step executed. A brief that produces the feeling of understanding without the steps is worse than no brief, because it retires the doubt that was doing the work. Target budget: ~5 minutes to generate, ~10 minutes to read, for an MR of 40 files. Treat those as numbers to measure against, not guarantees.
 
@@ -152,14 +152,23 @@ On the first run, append `.review/` to `.gitignore` and say so in the reply.
 
 ### 8. Reply
 
-Print the markdown body in the chat, then the two paths, then the ready paste-back command for the MR — **do not run it**. Posting leaves your machine and is the user's call every time:
+Print the reading order first — the files of the surviving `delta` claims, in claim order, each once, at its first anchored line. It is derived from `data.json`, never written by a model:
+
+```bash
+jq -r '[.claims[] | select(.type == "delta" and .verdict != "rejected")] | sort_by(.order // 0)
+  | [.[].anchors[] | {p: .path, l: .lines[0]}]
+  | reduce .[] as $a ([]; if any(.[]; .p == $a.p) then . else . + [$a] end)
+  | to_entries[] | "\(.key + 1). `\(.value.p):\(.value.l)`"' data.json
+```
+
+Then print the markdown body in the chat, then the two paths, then the ready paste-back command for the MR — **do not run it**. Posting leaves your machine and is the user's call every time:
 
 ```bash
 glab mr note <MR_ID> -m "$(cat .review/<label>.md)"     # GitLab
 gh pr comment <PR> --body-file .review/<label>.md       # GitHub
 ```
 
-**Done when:** the user has the markdown, both paths, and the command they can run with one keystroke.
+**Done when:** the user has the reading order, the markdown, both paths, and the command they can run with one keystroke.
 
 ## Testing the renderers
 

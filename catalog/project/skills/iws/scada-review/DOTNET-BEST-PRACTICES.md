@@ -6,6 +6,14 @@ Use this to flag findings the global rules and RULES.md don't cover — not as a
 
 ---
 
+## 0. Production killers — check these first
+
+Each of these takes the process down or starves it under load, so any occurrence in the diff is the top-priority finding regardless of the rest. Sync-over-async (`.Result`, `.Wait()`) is already rung 1 (`coding-standards.md`) — not repeated here.
+
+- **`async void` outside a UI event handler.** An exception inside it cannot be caught by the caller and terminates the process. Fix: `async Task`; for fire-and-forget, `_ = Task.Run(async () => { try { await …; } catch (Exception ex) { log… } });`.
+- **`new HttpClient()` per call** (per request, per loop iteration, inside a `using`). Exhausts sockets under load. Fix: `IHttpClientFactory` (named or typed client) or one long-lived instance with `PooledConnectionLifetime` set.
+- **Captive dependency — a Singleton (or hand-rolled static `Instance`, or a `BackgroundService`) holding a Scoped service** such as a `DbContext` or UnitOfWork. The scoped object lives forever: stale data, thread-safety bugs, connection leaks. Fix: inject `IServiceScopeFactory` and create a scope per unit of work. `ValidateScopes`/`ValidateOnBuild` in Development surfaces these at startup.
+
 ## 1. SOLID — the four global rules don't spell out
 
 `~/.claude/docs/clean-code.md` covers SRP/DRY/KISS/YAGNI. These four are the rest of SOLID:

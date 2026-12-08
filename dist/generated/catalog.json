@@ -329,20 +329,6 @@
     "destPath": "~/.claude/skills/factory/SKILL.md"
   },
   {
-    "id": "global:skills/engineering/feature-deep-dive/REFERENCE.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/feature-deep-dive/REFERENCE.md",
-    "destPath": "~/.claude/skills/feature-deep-dive/REFERENCE.md"
-  },
-  {
-    "id": "global:skills/engineering/feature-deep-dive/SKILL.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/feature-deep-dive/SKILL.md",
-    "destPath": "~/.claude/skills/feature-deep-dive/SKILL.md"
-  },
-  {
     "id": "global:skills/engineering/grill-me/SKILL.md",
     "scope": "global",
     "type": "skill",
@@ -544,13 +530,6 @@
     "type": "skill",
     "sourcePath": "catalog/global/skills/engineering/retro/agents/openai.yaml",
     "destPath": "~/.claude/skills/retro/agents/openai.yaml"
-  },
-  {
-    "id": "global:skills/engineering/review-primer/SKILL.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/review-primer/SKILL.md",
-    "destPath": "~/.claude/skills/review-primer/SKILL.md"
   },
   {
     "id": "global:skills/engineering/review-to-learn/HOSTS.md",
