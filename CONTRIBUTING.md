@@ -91,8 +91,10 @@ metadata for humans, not something that gets installed.
 
 1. Delete it from `catalog/`.
 2. Run `npm run catalog:build`.
-3. Commit the removal and the updated manifest. This does **not** remove the
-   file from machines that already installed it — `ai-flow-setup` only adds
+3. Add the name to `RETIRED_SKILLS` (or the path to `RETIRED_FILES`) in
+   `scripts/link-local.sh`, so linked machines drop it on the next run.
+4. Commit the removal and the updated manifest. The npx CLI does **not**
+   remove the file from machines that already installed it — it only adds
    or merges, it never deletes on the user's behalf.
 
 ## Update an existing file or skill

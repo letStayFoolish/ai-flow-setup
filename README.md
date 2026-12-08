@@ -51,6 +51,23 @@ $ npx github:letStayFoolish/ai-flow-setup grilling
 └  Done.
 ```
 
+## Your own machines: link instead of copy
+
+On a machine where you maintain this catalog, make the checkout the single
+source of truth instead of installing copies:
+
+```bash
+git pull
+./scripts/link-local.sh
+```
+
+Every catalog skill (global and project scope), agent, and doc becomes a
+symlink into `catalog/` — under `~/.claude/` and, for skills, also
+`~/.agents/skills/` (Codex and other agents). Retired skills and anything a
+link replaces move to `~/.claude/backups/link-local-<timestamp>/`; delete it
+once everything works. Re-run after every pull that adds or retires an entry.
+`~/.claude/CLAUDE.md` is left alone — merge it by hand or via the CLI.
+
 ## Learn the flow
 
 [`docs/ai-coding-guide.pdf`](./docs/ai-coding-guide.pdf) walks through the

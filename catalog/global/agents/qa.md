@@ -21,9 +21,10 @@ Establish before testing; ask the parent only if missing and not discoverable:
 
 1. **Understand** — read the diff (`git diff <base>...HEAD`), the spec, and touched endpoints/components/migrations. Read `~/.claude/docs/software-factory.md`; read `api-guidelines.md`, `security.md` or `ef-core.md` from `~/.claude/docs/` when the change touches those areas.
 2. **Plan** — write a numbered test plan: each case = acceptance criterion or risk → steps → expected result. Cover happy path, validation/edge cases, auth/permissions, persistence (check DB state), regressions in adjacent features, and UI states (empty, loading, error) when frontend changed.
-3. **Run** — build and start the app (check for a project `run` skill first). Check for port conflicts with other Lines' test projects. Before any case, hit the backend health endpoint; when it fails, read the container/process log tail (`docker compose logs --tail 50 <service>`) and return the exact error to the parent as BLOCKED (a crash-looping container usually means a stale image the developer must rebuild).
+3. **Run** — when the plan has UI cases, first call `list_connected_browsers` (claude-in-chrome): a browser with `isLocal: false` cannot reach the app on `localhost`, so mark every UI case BLOCKED ("connect a local Chrome with the claude-in-chrome extension") and run the rest. Then build and start the app (check for a project `run` skill first). Check for port conflicts with other Lines' test projects. Before any case, hit the backend health endpoint; when it fails, read the container/process log tail (`docker compose logs --tail 50 <service>`) and return the exact error to the parent as BLOCKED (a crash-looping container usually means a stale image the developer must rebuild).
 4. **Execute** — drive each case with the right tool: browser (claude-in-chrome; load the skill first), `curl` for APIs, Rider DB tools / `psql` for persisted state, logs for errors. Capture evidence (response bodies, screenshots, log lines, query results). Do not trigger browser dialogs.
-5. **Stop the app** and leave the worktree clean — no code changes. You find bugs; you don't fix them.
+5. **Clean up** — tag every record you create with `QA-<ticket>` in a free-text field (note, name) and delete those records through the app while it still runs; list any you could not delete, with id, in the report.
+6. **Stop the app** and leave the worktree clean — no code changes. You find bugs; you don't fix them.
 
 ## Report
 

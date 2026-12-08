@@ -126,6 +126,7 @@ public class OrderTests
 
 - Use builder pattern or factory methods for test entities.
 - Keep test data minimal — only what the test needs.
+- Pin a rule with fixture values that differ from every default it could fall back to (entity default, hard-coded literal, request value): if the expected value equals a default, a hard-coded default passes the test too.
 - Clean up after each test (transaction rollback or container per test class).
 - Do not share mutable state between tests.
 

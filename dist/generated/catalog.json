@@ -210,76 +210,6 @@
     "destPath": "~/.claude/skills/codebase-design/agents/openai.yaml"
   },
   {
-    "id": "global:skills/engineering/diff-brief/CHALLENGER.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/diff-brief/CHALLENGER.md",
-    "destPath": "~/.claude/skills/diff-brief/CHALLENGER.md"
-  },
-  {
-    "id": "global:skills/engineering/diff-brief/CLAIM-SCHEMA.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/diff-brief/CLAIM-SCHEMA.md",
-    "destPath": "~/.claude/skills/diff-brief/CLAIM-SCHEMA.md"
-  },
-  {
-    "id": "global:skills/engineering/diff-brief/NAVIGATOR.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/diff-brief/NAVIGATOR.md",
-    "destPath": "~/.claude/skills/diff-brief/NAVIGATOR.md"
-  },
-  {
-    "id": "global:skills/engineering/diff-brief/SKILL.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/diff-brief/SKILL.md",
-    "destPath": "~/.claude/skills/diff-brief/SKILL.md"
-  },
-  {
-    "id": "global:skills/engineering/diff-brief/SOURCES.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/diff-brief/SOURCES.md",
-    "destPath": "~/.claude/skills/diff-brief/SOURCES.md"
-  },
-  {
-    "id": "global:skills/engineering/diff-brief/agents/openai.yaml",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/diff-brief/agents/openai.yaml",
-    "destPath": "~/.claude/skills/diff-brief/agents/openai.yaml"
-  },
-  {
-    "id": "global:skills/engineering/diff-brief/example-data.json",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/diff-brief/example-data.json",
-    "destPath": "~/.claude/skills/diff-brief/example-data.json"
-  },
-  {
-    "id": "global:skills/engineering/diff-brief/head.html",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/diff-brief/head.html",
-    "destPath": "~/.claude/skills/diff-brief/head.html"
-  },
-  {
-    "id": "global:skills/engineering/diff-brief/render-md.jq",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/diff-brief/render-md.jq",
-    "destPath": "~/.claude/skills/diff-brief/render-md.jq"
-  },
-  {
-    "id": "global:skills/engineering/diff-brief/tail.html",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/diff-brief/tail.html",
-    "destPath": "~/.claude/skills/diff-brief/tail.html"
-  },
-  {
     "id": "global:skills/engineering/domain-modeling/ADR-FORMAT.md",
     "scope": "global",
     "type": "skill",
@@ -369,20 +299,6 @@
     "type": "skill",
     "sourcePath": "catalog/global/skills/engineering/grilling/agents/openai.yaml",
     "destPath": "~/.claude/skills/grilling/agents/openai.yaml"
-  },
-  {
-    "id": "global:skills/engineering/handoff/SKILL.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/handoff/SKILL.md",
-    "destPath": "~/.claude/skills/handoff/SKILL.md"
-  },
-  {
-    "id": "global:skills/engineering/handoff/agents/openai.yaml",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/handoff/agents/openai.yaml",
-    "destPath": "~/.claude/skills/handoff/agents/openai.yaml"
   },
   {
     "id": "global:skills/engineering/implement/SKILL.md",
@@ -532,20 +448,6 @@
     "destPath": "~/.claude/skills/retro/agents/openai.yaml"
   },
   {
-    "id": "global:skills/engineering/review-to-learn/HOSTS.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/review-to-learn/HOSTS.md",
-    "destPath": "~/.claude/skills/review-to-learn/HOSTS.md"
-  },
-  {
-    "id": "global:skills/engineering/review-to-learn/SKILL.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/review-to-learn/SKILL.md",
-    "destPath": "~/.claude/skills/review-to-learn/SKILL.md"
-  },
-  {
     "id": "global:skills/engineering/scada-review-watch/SKILL.md",
     "scope": "global",
     "type": "skill",
@@ -663,20 +565,6 @@
     "type": "skill",
     "sourcePath": "catalog/global/skills/engineering/verify-change/agents/openai.yaml",
     "destPath": "~/.claude/skills/verify-change/agents/openai.yaml"
-  },
-  {
-    "id": "global:skills/engineering/wait-what/SKILL.md",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/wait-what/SKILL.md",
-    "destPath": "~/.claude/skills/wait-what/SKILL.md"
-  },
-  {
-    "id": "global:skills/engineering/wait-what/agents/openai.yaml",
-    "scope": "global",
-    "type": "skill",
-    "sourcePath": "catalog/global/skills/engineering/wait-what/agents/openai.yaml",
-    "destPath": "~/.claude/skills/wait-what/agents/openai.yaml"
   },
   {
     "id": "global:skills/iws/ticket-standard/SKILL.md",
