@@ -32,6 +32,7 @@ Break the work into **tracer bullet** tickets.
 - A completed slice is demoable or verifiable on its own
 - Each slice is sized to fit in a single fresh context window
 - Any prefactoring should be done first
+- Every acceptance criterion is observable by a test; a quantitative one (round-trips, reads, renders, query count) names what the test counts
 
 </vertical-slice-rules>
 

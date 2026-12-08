@@ -21,7 +21,6 @@ distributed here under that project's MIT license (see
 | `grill-me` | Reused as-is |
 | `grill-with-docs` | Reused as-is |
 | `grilling` | Reused as-is |
-| `handoff` | Reused as-is |
 | `implement` | Adapted — pre-implementation structure check added |
 | `improve-codebase-architecture` | Reused as-is |
 | `prototype` | Reused as-is |
@@ -30,9 +29,7 @@ distributed here under that project's MIT license (see
 | `teach` | Reused as-is |
 | `to-spec` | Reused as-is |
 | `to-tickets` | Reused as-is |
-| `wayfinder` | Reused as-is |
 | `writing-for-agents` | Reused as-is |
-| `wait-what` | Reused as-is |
 
 Each of these skill folders also carries its own `ATTRIBUTION.md`.
 
