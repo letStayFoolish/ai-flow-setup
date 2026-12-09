@@ -4,7 +4,7 @@
 # moves to a timestamped backup dir instead of being deleted.
 set -euo pipefail
 
-REPO="$(cd "$(dirname "$0")/.." && pwd)"
+REPO="$(cd "$(dirname "$0")/.." && pwd -P)"
 CLAUDE_HOME="$HOME/.claude"
 SKILL_ROOTS=("$CLAUDE_HOME/skills" "$HOME/.agents/skills")
 BACKUP="$CLAUDE_HOME/backups/link-local-$(date +%Y%m%d-%H%M%S)"
@@ -19,9 +19,17 @@ RETIRED_FILES=(
   "$HOME/.agents/.skill-lock.json"
 )
 
+physical_path() {
+  local dir
+  dir="$(dirname "$1")"
+  [[ -d "$dir" ]] || { echo "$1"; return; }
+  echo "$(cd "$dir" && pwd -P)/$(basename "$1")"
+}
+
 move_to_backup() {
   local path="$1"
   [[ -e "$path" || -L "$path" ]] || return 0
+  [[ "$(physical_path "$path")" == "$REPO"/* ]] && return 0
   local dest="$BACKUP${path#"$HOME"}"
   mkdir -p "$(dirname "$dest")"
   mv "$path" "$dest"
@@ -31,6 +39,7 @@ move_to_backup() {
 link() {
   local source="$1" target="$2"
   [[ -L "$target" && "$(readlink "$target")" == "$source" ]] && return 0
+  [[ "$(physical_path "$target")" == "$source" ]] && return 0
   move_to_backup "$target"
   mkdir -p "$(dirname "$target")"
   ln -s "$source" "$target"
