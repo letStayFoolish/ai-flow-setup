@@ -13,7 +13,7 @@ Label lifecycle: `agent-ready` (mine) → `agent-working` (yours, at pickup) →
 
 ## 1. Arm the watch
 
-Start a Monitor running `bash ~/.claude/skills/address-review-watch/poll.sh $ARGUMENTS` from the repo root, `timeout_ms` 1800000, description `agent-ready MRs`. Pass my arguments through verbatim; with none, the script's defaults apply (`agent-ready`, 1800s). Each event line is `MR !<iid> <source_branch>`. On expiry, re-arm it. An `ERROR …` line ends or breaks the watch: `PushNotification` it and stop until I fix it. On an event, pick up that MR; while one MR is in flight, queue new events and take them in order once it is pushed or dropped.
+Start a Monitor running `bash ~/.claude/skills/address-review-watch/poll.sh $ARGUMENTS` from the repo root, `timeout_ms` 1800000, description `agent-ready MRs`. Pass my arguments through verbatim; with none, the script's defaults apply (`agent-ready`, 1800s). Each event line is `MR !<iid> <source_branch>`. Re-arm after every event and every expiry, before starting the pickup. An `ERROR …` line ends or breaks the watch: `PushNotification` it and stop until I fix it. On an event, pick up that MR; while one MR is in flight, queue new events and take them in order once it is pushed or dropped.
 
 Done when the monitor is armed; report one line and stay idle.
 

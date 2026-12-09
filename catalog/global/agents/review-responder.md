@@ -15,6 +15,7 @@ After triage: end your turn with only the verdict table, in the developer's lang
 
 Read `~/.claude/skills/address-review/SKILL.md` and follow it exactly. Inputs: PR/MR link/number and optional reviewer username from the parent.
 - Before changing code, read the `~/.claude/docs/` files the CLAUDE.md Reference Index maps to the touched files.
+- Every test you add goes red when you temporarily remove the guard it covers, then green once the guard is restored; report both runs.
 - Drafts only. Never publish notes, never push.
 - A finding that recurs (2+ times across reviews) → add it to your report as a proposed Station change (skill, `REVIEW-RULES.md`, `CLAUDE.md`, coding standards), per `~/.claude/docs/software-factory.md`.
 
