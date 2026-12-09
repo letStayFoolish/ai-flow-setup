@@ -11,10 +11,17 @@ disable-model-invocation: true
 - **Base branch** — the branch the repo's CLAUDE.md names for agent PRs (e.g. `develop`); else the default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`).
 - **Queue label** — the label the repo's triage-labels doc maps to `ready-for-agent`; else `ready-for-agent`.
 - **Off-limits paths** — anything the repo's CLAUDE.md says must not be modified. They go into the prompt.
+- **Claimed / review labels** — the labels the repo's factory config `Claim ticket` and `Ticket in review` commands set (e.g. `agent-in-progress`, `agent-review`); none → skip WIP counting by label and count running `issue-*` sessions instead.
 
 ## 1. Clear finished sessions
 
 `claude agents --json --all` lists background sessions. For every exited session named `issue-<N>` whose branch `feature/issue-<N>` has a PR (`gh pr list --head feature/issue-<N> --state all`), run `claude rm <id>` — it deletes the worktree only when nothing is unpushed. Leave sessions without a PR alone and report them: the user may want to attach and look.
+
+Every `~/.claude/lines/feature-issue-<N>/line.md` whose PR is merged and whose `Status:` isn't `done` → list it under **Retro due** in the report: `/retro feature/issue-<N>`.
+
+## 1b. Recurring-finding gate
+
+Read every `~/.claude/lines/*/findings.md` and `~/.claude/factory-log.md`. Count only **escaped** findings — Source is a reviewer, QA, `verify-change` or `retro`. A finding the Line's own `code-review` or QA pre-check stopped before the PR is the gate doing its job, not a miss. The same Station letting the same kind of escaped finding through in 2+ Lines, with `→ Change` still empty → launch nothing; name the Station, the finding and the Lines, and stop with `Next: /retro factory`.
 
 ## 2. Read the queue
 
@@ -23,7 +30,9 @@ git fetch -q origin <base>
 gh issue list --label <queue-label> --state open --json number,title,body
 ```
 
-Drop any issue whose "Blocked by" names an issue that is still open — it stays labelled for a later run. Empty → say so and stop. More than 3 → take the 3 lowest numbers; each session runs the full test suite, so more at once starves the machine.
+Drop any issue whose "Blocked by" names an issue that is still open — it stays labelled for a later run. Keep only issues labelled `size:S`, or `size:M` with a spec (step 3). `size:L`, an M without a spec, or no size label → skip and report it with `Next: /factory #<N>`: those need grilling with the owner first.
+
+**WIP limit** — per `~/.claude/docs/software-factory.md`, shared with `/factory` Lines, so count both: active = open issues with the claimed label; waiting = open PRs against `<base>` (`gh pr list --base <base> --state open`). Waiting ≥ 2 → launch nothing: `Next:` review the open PRs. Otherwise launch `2 − active` issues, lowest numbers first; the rest stay labelled. Free slots 0 or the list empty → say so and stop.
 
 ## 3. Pick the skill per issue
 
@@ -40,6 +49,25 @@ gh issue comment <N> --body "Picked up by a local Claude session (\`issue-<N>\`)
 claude --bg -w issue-<N> -n issue-<N> --permission-mode auto "<prompt>"
 ```
 
+Then write `~/.claude/lines/feature-issue-<N>/ticket.md` (first line `gh #<N>`, then the issue body) and `line.md`, so `/factory` sees the Line:
+
+```md
+# Line: feature/issue-<N>
+Ticket: gh #<N> → ~/.claude/lines/feature-issue-<N>/ticket.md
+Ticket id: <N>
+Size: <S|M> — from the issue's size label
+Mode: unattended   # /agent-queue session issue-<N>
+Status: active
+Returns: 0
+Started: <YYYY-MM-DD>
+
+## Route
+- [ ] /<skill> (session issue-<N>)
+- [ ] draft PR
+- [ ] owner review → merge
+- [ ] /retro
+```
+
 `<prompt>` is the template below with the placeholders filled in. Pass it as one argument.
 
 ```text
@@ -54,10 +82,12 @@ The skill ends with /code-review. Fix every finding it raises before you push �
 Put `Closes #<N>` in the body of your last commit, not only in the PR: GitHub only honours a PR keyword on a merge into the default branch.
 
 Then push and open a draft PR with `--base <base>`, titled after the issue, its body written with the `pr` skill and ending with `Closes #<N>`. Evidence: the test you made fail and then pass, and the exact check commands you ran; say plainly what you could not verify. Comment the PR link on the issue.
+
+Every code-review and QA pre-check finding goes to `~/.claude/lines/feature-issue-<N>/findings.md` (format in `~/.claude/docs/software-factory.md`) with its class and the Station that should have caught it, fixed or not; then append the Line's row to `~/.claude/factory-log.md`. Tick the done steps in `line.md`.
 ```
 
 Drop the "Never modify" sentence when the repo names no off-limits paths.
 
 ## 5. Report
 
-One line per issue: number, title, skill, session name. Then the skipped ones and why (blocked, over the cap). Remind the user that `claude agents` shows progress, `claude attach issue-<N>` opens a session, and the next `/agent-queue` run cleans up the finished ones.
+One line per issue: number, title, size, skill, session name. Then the skipped ones and why (size, WIP, blocked), and **Retro due**. Remind the user that `claude agents` shows progress, `claude attach issue-<N>` opens a session, and the next `/agent-queue` run cleans up the finished ones.

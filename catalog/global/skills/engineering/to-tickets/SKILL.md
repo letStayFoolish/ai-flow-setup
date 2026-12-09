@@ -33,6 +33,7 @@ Break the work into **tracer bullet** tickets.
 - Each slice is sized to fit in a single fresh context window
 - Any prefactoring should be done first
 - Every acceptance criterion is observable by a test; a quantitative one (round-trips, reads, renders, query count) names what the test counts
+- Every acceptance criterion agrees with the spec's Implementation Decisions and the glossary in `CONTEXT.md`, including its _Avoid_ terms; a conflict is a question for step 4, settled before any ticket carries it
 
 </vertical-slice-rules>
 
