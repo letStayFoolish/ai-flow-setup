@@ -17,11 +17,13 @@ Each gate ends in a verdict backed by evidence. Reading code proves gates 1–2;
 
 ## 1. Resolve the pushed change
 
-- GitHub → `gh pr view <arg> --json number,title,body,baseRefName,headRefName,headRefOid`.
+- GitHub → `gh pr view <arg> --json number,title,body,baseRefName,headRefName,headRefOid,mergeable,statusCheckRollup`.
 - GitLab → `glab mr view <arg> --output json` (`sha`, `diff_refs.base_sha`, `source_branch`).
 - No argument → the MR/PR of the current branch.
 
 `git fetch`, then check out the PR head. The local `HEAD` must equal the remote head sha and the working tree must be clean: you verify what reviewers will merge. A mismatch stops the run — tell the developer which side is ahead.
+
+The PR/MR must also merge cleanly and have **green** checks: `mergeable` is `MERGEABLE` (GitLab: `merge_status` `can_be_merged`) and every check in `statusCheckRollup` (GitLab: the head pipeline) has passed. A conflict, a red check, or checks that never started (e.g. CI billing) stops the run before any gate — report which, with the failing check's name or the conflicting base commit. `UNKNOWN` mergeability → re-query once after a few seconds.
 
 **Done when:** `$BASE` (merge-base) and `$HEAD` (= remote head sha) resolve, and you hold the changed-file list from `git diff --name-only $BASE...$HEAD`.
 

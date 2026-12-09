@@ -51,6 +51,7 @@ A list of implementation decisions that were made. This can include:
 - Schema changes
 - API contracts
 - Specific interactions
+- The **unhappy states** of every UI flow it touches — loading, server error, editing an existing record — each decided or named in Out of Scope. A spec silent on one leaves the implementer to guess it.
 
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
 
