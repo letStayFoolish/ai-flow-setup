@@ -12,6 +12,7 @@ disable-model-invocation: true
 - **Queue label** — the label the repo's triage-labels doc maps to `ready-for-agent`; else `ready-for-agent`.
 - **Off-limits paths** — anything the repo's CLAUDE.md says must not be modified. They go into the prompt.
 - **Claimed / review labels** — the labels the repo's factory config `Claim ticket` and `Ticket in review` commands set (e.g. `agent-in-progress`, `agent-review`); none → skip WIP counting by label and count running `issue-*` sessions instead.
+- **Triage labels** — the labels the triage-labels doc maps to `needs-info` and `needs-triage`; else those names. Check them against `gh label list`: for one the repo lacks, leave its flag out of the commands below.
 
 ## 1. Clear finished sessions
 
@@ -75,16 +76,20 @@ Started: <YYYY-MM-DD>
 
 Before anything else: `git fetch origin <base> && git switch -C feature/issue-<N> origin/<base>`.
 
-Scope: implement what the issue asks and nothing else. Never modify <off-limits paths>. If the issue is wrong, already fixed, needs an off-limits path, or is bigger than one PR, comment on the issue explaining why, open no PR, and stop.
+Scope: implement what the issue asks and nothing else. An issue that names a first step for one PR asks for that step: build it, and meet the verification that step can meet. Never modify <off-limits paths>. If the issue is wrong, already fixed, needs an off-limits path, or is bigger than one PR and names no first step, comment on the issue explaining why, run `<release>`, open no PR, and stop.
 
-The skill ends with /code-review. Fix every finding it raises before you push — a PR from this session must already be reviewed.
+The skill ends with /code-review. Settle every finding before you push: fix it, or keep the code and give the reason in the PR body. A PR from this session must already be reviewed.
 
 Put `Closes #<N>` in the body of your last commit, not only in the PR: GitHub only honours a PR keyword on a merge into the default branch.
+
+If you built only a first step, file the rest before the PR, because `Closes #<N>` closes the whole issue: `gh issue create --label <needs-triage>` plus the issue's topic labels (e.g. `architecture-scan`, never its size or state labels), its body opening with `Follow-up to #<N>`, then the remaining work and the verification still unmet. Link it in the PR body.
 
 Then push and open a draft PR with `--base <base>`, titled after the issue, its body written with the `pr` skill and ending with `Closes #<N>`. Evidence: the test you made fail and then pass, and the exact check commands you ran; say plainly what you could not verify. Comment the PR link on the issue, then run `<in-review>`.
 
 Every code-review and QA pre-check finding goes to `~/.claude/lines/feature-issue-<N>/findings.md` (format in `~/.claude/docs/software-factory.md`) with its class and the Station that should have caught it, fixed or not; then append the Line's row to `~/.claude/factory-log.md`. Tick the done steps in `line.md`.
 ```
+
+`<release>` is `gh issue edit <N> --remove-label <claimed-label> --add-label <needs-info>`: a stopped issue that keeps the claimed label holds a WIP slot for good.
 
 `<in-review>` is the factory config's `Ticket in review` command: the open PR is what moves the issue from active to waiting in the WIP count. Drop that clause when the config has none, and the "Never modify" sentence when the repo names no off-limits paths.
 

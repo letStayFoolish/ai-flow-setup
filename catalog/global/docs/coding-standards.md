@@ -46,14 +46,14 @@ Embrace modern C#:
 
 - Every method touching I/O must be `async Task` or `async Task<T>`.
 - Method name ends in `Async`.
-- `CancellationToken cancellationToken = default` is always the last parameter.
-- Propagate the token to every `await` — never drop it silently.
+- `CancellationToken cancellationToken = default` is the last parameter of every async method that awaits at least one call accepting a token. A method whose awaits all take none (e.g. only `UserManager.FindByIdAsync`) has no token parameter.
+- Propagate the token to every `await` that accepts one — never drop it silently.
 - `.ConfigureAwait(false)` in Infrastructure projects; omit elsewhere.
 - Never block on async code: no `.Result`, no `.Wait()`.
 
 ## Dependency Injection
 
-- Always inject interfaces, never concrete types.
+- Across a layer boundary, inject interfaces. Inside one layer, inject the concrete type until a second implementation exists (`design-patterns.md`, Anti-triggers): `AddScoped<PriceRules>()`.
 - Services: `AddScoped<IXxxService, XxxService>()`.
 - Repositories: `AddScoped<IXxxRepository, XxxRepository>()`.
 - Infrastructure adapters: registered in their own `Add*()` extension methods.

@@ -122,7 +122,7 @@ argument says where the Line stands and what comes next.
 - never runs `Schema: yes` tickets at the same time; each adds one migration;
 - after every merge, runs the config's verify command, plus the schema check after a schema merge;
 - after the last merge, runs the **integration gate**: full verify → migrations apply/roll back/apply on the disposable database → `code-review` against the spec → `qa` pre-check. At most two fix rounds, then the Line stops;
-- unattended it only commits locally: no push, no PR/MR, nothing the config lists as off limits (an `/agent-queue` session also pushes its own branch and opens the draft PR);
+- unattended it only commits locally: no push, no PR/MR, nothing the config lists as off limits (an `/agent-queue` session also pushes its own branch, opens the draft PR, and files a follow-up issue when it built only the issue's first step);
 - writes implementation-detail ambiguities under `Assumptions:` in the ticket; a contradiction with the spec stops the Line.
 
 ### `/pr`
