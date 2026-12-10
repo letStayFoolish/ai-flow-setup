@@ -25,7 +25,8 @@ Required packages: `xunit`, `FluentAssertions`, `Testcontainers.PostgreSql` (int
 ```
 <Name>.Tests.Integration/
 ├── Fixtures/
-│   └── PostgreSqlFixture.cs      # Testcontainers DB lifecycle
+│   ├── TestDatabaseServer.cs     # one Testcontainers Postgres per assembly
+│   └── PostgreSqlFixture.cs      # one database per fixture
 ├── Helpers/
 │   └── DbSeeder.cs               # Seed helpers for test data
 └── <Domain>/
@@ -40,27 +41,58 @@ Required packages: `xunit`, `FluentAssertions`, `Testcontainers.PostgreSql` (int
 
 **Target:** Service layer (`IXxxService`) against a real PostgreSQL database.
 
-**Setup:**
+**Setup:** one Postgres container per test assembly, one database per fixture, cloned from a migrated template. A container per fixture starts dozens at once and times out as soon as two test runs share a machine.
+
 ```csharp
-public class PostgreSqlFixture : IAsyncLifetime
+internal static class TestDatabaseServer
 {
-    private readonly PostgreSqlContainer _container = new PostgreSqlBuilder().Build();
+    private const string TemplateDatabase = "app_template";
 
-    public string ConnectionString => _container.GetConnectionString();
+    // Every fixture's connection pool shares this one server.
+    private static readonly PostgreSqlContainer Container = new PostgreSqlBuilder("postgres:17-alpine")
+        .WithCommand("-c", "max_connections=300")
+        .Build();
+    private static readonly Lazy<Task> Started = new(StartWithMigratedTemplateAsync);
+    private static readonly SemaphoreSlim TemplateCopyLock = new(1, 1);
 
-    public async Task InitializeAsync()
+    public static async Task<string> CreateMigratedDatabaseAsync()
     {
-        await _container.StartAsync();
-        // apply migrations
-        using var scope = /* build service provider */;
-        await scope.ServiceProvider
-            .GetRequiredService<ApplicationDbContext>()
-            .Database.MigrateAsync();
+        await Started.Value;
+        var database = $"test_{Guid.NewGuid():N}";
+
+        await TemplateCopyLock.WaitAsync();
+        try
+        {
+            await ExecuteOnServerAsync($"CREATE DATABASE \"{database}\" TEMPLATE {TemplateDatabase}");
+        }
+        finally
+        {
+            TemplateCopyLock.Release();
+        }
+
+        return ConnectionStringFor(database);
     }
 
-    public Task DisposeAsync() => _container.DisposeAsync().AsTask();
+    public static Task DropDatabaseAsync(string connectionString) { /* DROP DATABASE IF EXISTS … WITH (FORCE) */ }
+
+    // Migrate the template with Pooling=false: copying it fails while any connection to it is open.
+    private static async Task StartWithMigratedTemplateAsync() { /* start, CREATE DATABASE, MigrateAsync */ }
+}
+
+public class PostgreSqlFixture : IAsyncLifetime
+{
+    public string ConnectionString { get; private set; } = string.Empty;
+
+    public async Task InitializeAsync() =>
+        ConnectionString = await TestDatabaseServer.CreateMigratedDatabaseAsync();
+
+    public Task DisposeAsync() => TestDatabaseServer.DropDatabaseAsync(ConnectionString);
 }
 ```
+
+- Several test projects: link the one source file into each (`<Compile Include="..\Shared\*.cs" />`), so each assembly gets its own server.
+- A fixture that runs the app (`WebApplicationFactory`) stops the host first, then drops its database: a background service still running fails on the dropped database (`3D000`), and only under load.
+- The trade-off: a container that fails to start fails the whole assembly, not one class.
 
 **Pattern:**
 ```csharp
@@ -127,7 +159,7 @@ public class OrderTests
 - Use builder pattern or factory methods for test entities.
 - Keep test data minimal — only what the test needs.
 - Pin a rule with fixture values that differ from every default it could fall back to (entity default, hard-coded literal, request value): if the expected value equals a default, a hard-coded default passes the test too.
-- Clean up after each test (transaction rollback or container per test class).
+- Clean up after each test (transaction rollback or database per fixture).
 - Do not share mutable state between tests.
 
 ## Naming Convention

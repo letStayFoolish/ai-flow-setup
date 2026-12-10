@@ -15,7 +15,7 @@ disable-model-invocation: true
 
 ## 1. Clear finished sessions
 
-`claude agents --json --all` lists background sessions. For every exited session named `issue-<N>` whose branch `feature/issue-<N>` has a PR (`gh pr list --head feature/issue-<N> --state all`), run `claude rm <id>` — it deletes the worktree only when nothing is unpushed. Leave sessions without a PR alone and report them: the user may want to attach and look.
+`claude agents --json --all` lists background sessions. For every exited session named `issue-<N>` whose branch `feature/issue-<N>` has a PR (`gh pr list --head feature/issue-<N> --state all`), run `claude rm <id>` — it deletes the worktree only when nothing is unpushed. Your own working directory is inside that worktree → keep the session and report the `claude rm <id>` to run after this one closes. Leave sessions without a PR alone and report them: the user may want to attach and look.
 
 Every `~/.claude/lines/feature-issue-<N>/line.md` whose PR is merged and whose `Status:` isn't `done` → list it under **Retro due** in the report: `/retro feature/issue-<N>`.
 
@@ -41,10 +41,10 @@ Drop any issue whose "Blocked by" names an issue that is still open — it stays
 
 ## 4. Claim and launch
 
-Per issue, in order — remove the label first, so a second `/agent-queue` run can't take the same issue:
+Per issue, in order — claim first, so a second `/agent-queue` run can't take the same issue and the WIP limit counts this one. `<claim>` is the factory config's `Claim ticket` command; none → `gh issue edit <N> --remove-label <queue-label>`:
 
 ```bash
-gh issue edit <N> --remove-label <queue-label>
+<claim>
 gh issue comment <N> --body "Picked up by a local Claude session (\`issue-<N>\`)."
 claude --bg -w issue-<N> -n issue-<N> --permission-mode auto "<prompt>"
 ```
@@ -81,12 +81,12 @@ The skill ends with /code-review. Fix every finding it raises before you push �
 
 Put `Closes #<N>` in the body of your last commit, not only in the PR: GitHub only honours a PR keyword on a merge into the default branch.
 
-Then push and open a draft PR with `--base <base>`, titled after the issue, its body written with the `pr` skill and ending with `Closes #<N>`. Evidence: the test you made fail and then pass, and the exact check commands you ran; say plainly what you could not verify. Comment the PR link on the issue.
+Then push and open a draft PR with `--base <base>`, titled after the issue, its body written with the `pr` skill and ending with `Closes #<N>`. Evidence: the test you made fail and then pass, and the exact check commands you ran; say plainly what you could not verify. Comment the PR link on the issue, then run `<in-review>`.
 
 Every code-review and QA pre-check finding goes to `~/.claude/lines/feature-issue-<N>/findings.md` (format in `~/.claude/docs/software-factory.md`) with its class and the Station that should have caught it, fixed or not; then append the Line's row to `~/.claude/factory-log.md`. Tick the done steps in `line.md`.
 ```
 
-Drop the "Never modify" sentence when the repo names no off-limits paths.
+`<in-review>` is the factory config's `Ticket in review` command: the open PR is what moves the issue from active to waiting in the WIP count. Drop that clause when the config has none, and the "Never modify" sentence when the repo names no off-limits paths.
 
 ## 5. Report
 
