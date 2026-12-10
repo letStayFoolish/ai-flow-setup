@@ -12,6 +12,6 @@ Use /tdd where possible, at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end.
 
-Once done, use /code-review to review the work.
+Commit to the current branch once the full suite and the check for every acceptance criterion have finished green, then use /code-review: it reads commits only.
 
-Commit your work to the current branch.
+Fix its findings and commit. A fix that changes behaviour, whether it came from the review or from a late check, is unreviewed code: rerun the full suite, then /code-review with the last reviewed commit as the fixed point. At most two such rounds; findings still open → stop and report them.
