@@ -8,6 +8,7 @@ disable-model-invocation: true
 
 ## 0. Read the repo's setup
 
+- **Account** — `gh repo view` must succeed. It fails → the active `gh` account cannot see the repo: launch nothing, name the active account (`gh auth status`) and stop with `Next: gh auth switch --user <owner-account>`. Sessions inherit this account, so every claim, push and PR would fail too.
 - **Base branch** — the branch the repo's CLAUDE.md names for agent PRs (e.g. `develop`); else the default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`).
 - **Queue label** — the label the repo's triage-labels doc maps to `ready-for-agent`; else `ready-for-agent`.
 - **Off-limits paths** — anything the repo's CLAUDE.md says must not be modified. They go into the prompt.
@@ -76,6 +77,8 @@ Started: <YYYY-MM-DD>
 
 Before anything else: `git fetch origin <base> && git switch -C feature/issue-<N> origin/<base>`.
 
+You run in an isolated worktree whose guard refuses compound commands: run each `git` command on its own from the worktree root, write files with the Write tool, and pass `gh` bodies with `--body-file`.
+
 Scope: implement what the issue asks and nothing else. An issue that names a first step for one PR asks for that step: build it, and meet the verification that step can meet. Never modify <off-limits paths>. If the issue is wrong, already fixed, needs an off-limits path, or is bigger than one PR and names no first step, comment on the issue explaining why, run `<release>`, open no PR, and stop.
 
 The skill ends with /code-review. Settle every finding before you push: fix it, or keep the code and give the reason in the PR body. A PR from this session must already be reviewed.
@@ -84,7 +87,7 @@ Put `Closes #<N>` in the body of your last commit, not only in the PR: GitHub on
 
 If you built only a first step, file the rest before the PR, because `Closes #<N>` closes the whole issue: `gh issue create --label <needs-triage>` plus the issue's topic labels (e.g. `architecture-scan`, never its size or state labels), its body opening with `Follow-up to #<N>`, then the remaining work and the verification still unmet. Link it in the PR body.
 
-Then push and open a draft PR with `--base <base>`, titled after the issue, its body written with the `pr` skill and ending with `Closes #<N>`. Evidence: the test you made fail and then pass, and the exact check commands you ran; say plainly what you could not verify. Comment the PR link on the issue, then run `<in-review>`.
+Then push and open a draft PR with `--base <base>`, titled per `~/.claude/docs/git-workflow.md` after the change it makes, its body written with the `pr` skill and ending with `Closes #<N>`. Evidence: the test you made fail and then pass, and the exact check commands you ran; say plainly what you could not verify. Comment the PR link on the issue, then run `<in-review>`.
 
 Every code-review and QA pre-check finding goes to `~/.claude/lines/feature-issue-<N>/findings.md` (format in `~/.claude/docs/software-factory.md`) with its class and the Station that should have caught it, fixed or not; then append the Line's row to `~/.claude/factory-log.md`. Tick the done steps in `line.md`.
 ```
