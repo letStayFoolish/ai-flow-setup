@@ -50,6 +50,10 @@ Rules:
 - Never stage: `.env`, `appsettings.*.json` with real credentials, `*.user`, `bin/`, `obj/`.
 - Always stage migration files (`*_MigrationName.cs` + `*ModelSnapshot.cs`) together with the entity/config change that caused them.
 
+## Pull / merge request title
+
+Same format as a commit subject: `type: short imperative description`, naming the change the PR makes, not the issue's title.
+
 ## Pull / merge request checklist
 
 1. `dotnet build <Solution>.sln` passes with no errors or new warnings.
