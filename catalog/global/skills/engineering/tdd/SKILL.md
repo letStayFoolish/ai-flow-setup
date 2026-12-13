@@ -34,5 +34,6 @@ When the shape of that interface is itself in question — how deep the module i
 ## Rules of the loop
 
 - **Red before green.** Write the test first, run it, and watch it go _red_ for the expected reason; then write only enough code to pass it. A test never seen red is not evidence. The red comes from the test as committed, against unchanged production code; for a race or timing bug, force the overlap through a test seam (a decorator or interceptor the test swaps in), never a temporary edit to production code. Don't anticipate future tests or add speculative features.
+- **Every named thing asserted.** An acceptance criterion is met when a test asserts it, and it counts item by item: every field of a request or response contract, every place in the output it names (a report section, a screen region) gets its own positive assertion. A `NotContain` on a wrong value covers none of them.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `code-review` skill), not the red → green implementation cycle.
