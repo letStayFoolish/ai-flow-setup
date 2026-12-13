@@ -8,7 +8,7 @@ You have been provided a spec. This spec should have tickets associated with it,
 
 The issue tracker should have been provided to you. If not, tell the user to run `/setup-agent-skills`.
 
-The repo's factory config (`factory.md` beside `issue-tracker.md`) gives the verify command, worktree setup, schema check and disposable database. No config, or a line set to `none` → use the repo's own verify script, skip the step that has no command, and say so in the report.
+The repo's factory config (`factory.md` beside `issue-tracker.md`) gives the verify command, worktree setup, schema check and disposable database. No config, or a line set to `none` → use the repo's own verify script, skip the step that has no command, and say so in the report. When `~/.claude/hooks/verify-changes.sh` exists, every verify run (yours, the implementers', the merger's) is `~/.claude/hooks/verify-changes.sh --now` from the repo root: it holds the repo's verify lock, so parallel runs queue instead of starving each other into timeouts.
 
 The goal is the entire spec implemented on a single **integration branch**, with every ticket resolved the way the issue tracker closes work.
 

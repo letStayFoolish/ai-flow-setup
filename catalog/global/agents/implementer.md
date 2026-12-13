@@ -24,7 +24,7 @@ You implement **one ticket**. Communication is sparse: work from the pointers yo
 ## Finish
 
 1. Merge the integration branch tip into your branch; resolve conflicts (read `~/.claude/skills/resolving-merge-conflicts/SKILL.md`).
-2. Run the factory config's verify command (else the repo's `verify` script; else every typecheck, lint, format and test command CI runs). Done means it exits green.
+2. Run the factory config's verify command (else the repo's `verify` script; else every typecheck, lint, format and test command CI runs). Done means it exits green. When `~/.claude/hooks/verify-changes.sh` exists, run it as `~/.claude/hooks/verify-changes.sh --now` from the worktree root instead: it holds the repo's verify lock, so implementers running in parallel queue instead of starving each other's suites into timeouts.
 3. Commit with a message referencing the ticket; the ticket file's `Assumptions:` go in the same commit.
 
 ## Report
