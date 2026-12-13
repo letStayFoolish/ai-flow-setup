@@ -19,7 +19,7 @@ disable-model-invocation: true
 
 `claude agents --json --all` lists background sessions. For every exited session named `issue-<N>` whose branch `feature/issue-<N>` has a PR (`gh pr list --head feature/issue-<N> --state all`), run `claude rm <id>` — it deletes the worktree only when nothing is unpushed. Your own working directory is inside that worktree → keep the session and report the `claude rm <id>` to run after this one closes. Leave sessions without a PR alone and report them: the user may want to attach and look.
 
-Every `~/.claude/lines/feature-issue-<N>/line.md` whose PR is merged and whose `Status:` isn't `done` → list it under **Retro due** in the report: `/retro feature/issue-<N>`.
+Every `~/.claude/lines/*/line.md` whose PR is merged and whose `Status:` isn't `done` → list it under **Retro due** in the report: `/retro <branch>`. Its ticket still carries the claimed label → run the config's `Ticket in review` for it now, so a merged Line stops holding a WIP slot.
 
 ## 1b. Recurring-finding gate
 

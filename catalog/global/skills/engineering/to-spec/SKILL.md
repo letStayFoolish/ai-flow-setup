@@ -51,7 +51,7 @@ A list of implementation decisions that were made. This can include:
 - Schema changes
 - API contracts
 - Specific interactions
-- The **unhappy states** of every UI flow it touches — loading, server error, editing an existing record — each decided or named in Out of Scope. A spec silent on one leaves the implementer to guess it.
+- The **unhappy states** of every UI flow it touches — loading, server error, editing an existing record — each decided or named in Out of Scope. A spec silent on one leaves the implementer to guess it. Weigh each against the repo's conventions (e.g. no silently swallowed errors): keeping today's behaviour where it breaks one is a decision the spec names, with its reason.
 
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
 

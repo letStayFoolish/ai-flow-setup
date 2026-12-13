@@ -91,7 +91,7 @@ Read `line.md`. Tick each step whose evidence exists, then name the first untick
 | `/implement` / `/implement-spec` | commits ahead of base on the Line branch; for a Line, `qa-precheck.md` exists |
 | `/pr` | `gh pr view` / `glab mr view` finds the PR/MR |
 | `/verify-change` | its report under `.scratch/verify/` for the current `HEAD`, or the developer says so |
-| hand over | the PR/MR is no longer a draft (the developer marks it ready: `gh pr ready` / `glab mr update --ready`) → set `Status: handed-over` and run the config's `Ticket in review` |
+| hand over | the PR/MR is no longer a draft (the developer marks it ready: `gh pr ready` / `glab mr update --ready`), or it merged straight from draft → set `Status: handed-over` and run the config's `Ticket in review` |
 | merged + QA passed | the PR/MR is merged and the ticket isn't in the `Ticket returned` state (the developer confirms QA passed when the tracker can't tell) |
 | `/retro` | `line.md` `Status: done` |
 
