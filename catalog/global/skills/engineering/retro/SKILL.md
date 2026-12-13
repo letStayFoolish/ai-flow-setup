@@ -23,7 +23,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
      - `line.md` (size, route, which steps ran), `ticket.md`, the spec and tickets it points to.
      - `findings.md` (each finding with its class and the Station that missed it) and `qa-precheck.md`.
      - The Line's row in `~/.claude/factory-log.md`.
-     - Every session log of the Line's worktree, subagent transcripts included: Claude Code stores them under `~/.claude/projects/` in the directory named after the worktree's absolute path.
+     - Every session log of the Line's worktree, subagent transcripts included: Claude Code stores them under `~/.claude/projects/` in the directory named after the worktree's absolute path. That directory is missing (the repo moved, the worktree was renamed) → find the logs by the branch name: `grep -l '<branch>' ~/.claude/projects/*/*.jsonl`.
      - The PR/MR and its review threads (`gh pr view --comments` / `glab mr view --comments`).
    - Returns (Line mode): `Returns:` in `line.md` above 0 → every finding whose source is a reviewer or QA ranks first. For each, ask which Station before the hand-over should have stopped it — `qa` pre-check, `code-review`, `verify-change`, `tdd`, grilling — and what it lacked.
    - **Factory**: group the rows and findings by the Station that missed them. A group with 2+ Lines is a **recurring finding** and outranks everything else.
