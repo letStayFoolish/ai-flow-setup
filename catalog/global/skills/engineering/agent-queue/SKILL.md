@@ -85,7 +85,7 @@ The skill ends with /code-review. Settle every finding before you push: fix it, 
 
 Put `Closes #<N>` in the body of your last commit, not only in the PR: GitHub only honours a PR keyword on a merge into the default branch.
 
-If you built only a first step, file the rest before the PR, because `Closes #<N>` closes the whole issue: `gh issue create --label <needs-triage>` plus the issue's topic labels (e.g. `architecture-scan`, never its size or state labels), its body opening with `Follow-up to #<N>`, then the remaining work and the verification still unmet. Link it in the PR body.
+If you built only a first step, file the rest before the PR, because `Closes #<N>` closes the whole issue: `gh issue create --label <needs-triage>` plus the issue's topic labels (e.g. `architecture-scan`, never its size or state labels), its body opening with `Follow-up to #<N>`, then the remaining work and the verification still unmet. When the remaining work is a decision for the owner (a product or domain choice, not code), label it `<needs-info>` in place of `<needs-triage>` and list the options, each naming what it changes in code, so the owner answers before any session picks it up. Link it in the PR body.
 
 Then push and open a draft PR with `--base <base>`, titled per `~/.claude/docs/git-workflow.md` after the change it makes, its body written with the `pr` skill and ending with `Closes #<N>`. Evidence: the test you made fail and then pass, and the exact check commands you ran; say plainly what you could not verify. Comment the PR link on the issue, then run `<in-review>`.
 
