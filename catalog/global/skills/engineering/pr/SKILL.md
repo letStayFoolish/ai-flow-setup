@@ -54,6 +54,7 @@ The deliverable is the description on the PR/MR itself, not a local file.
 3. **PR/MR exists** for the branch → replace its description: `gh pr edit --body-file <tmp>` / `glab mr update <iid> --description "$(cat <tmp>)"`. Keep the title unless the developer asks.
 4. **None exists** → create it as a draft: base from the factory config (`factory.md` beside the repo's `issue-tracker.md`), else `develop` when the remote has it, else the default branch; title per `~/.claude/docs/git-workflow.md`; `Closes`/ticket key in the body when the tracker uses it. `gh pr create --draft --base <base> --title <t> --body-file <tmp>` / `glab mr create --draft --target-branch <base> --title <t> --description "$(cat <tmp>)"`.
 5. Write the body to a temp file outside the repo (`mktemp`), never into the working tree.
+6. The factory config has a hand-over line whose area the diff touches (e.g. `FE hand-over`) → run its steps before the push, and set its MR fields (assignee, reviewer, labels, screenshots) when you create or update the PR/MR.
 
 Done when the PR/MR description holds every template section filled in (Review Guide only for a Line). Reply with the PR/MR URL. In a Line (`~/.claude/lines/<line>/line.md` exists, `<line>` = branch name with `/` → `-`) tick `/pr` in `line.md` and end with `Next: /verify-change`. Leave the PR/MR a draft: handing it over to reviewers is the developer's call after verifying.
 
