@@ -38,9 +38,12 @@ For each file's unified diff, track which output lines are `+` (added), `-` (rem
 
 ```bash
 curl -sf -H "PRIVATE-TOKEN: $GITLAB_TOKEN" "$API/merge_requests/$MR_ID/notes?per_page=100" | jq '[.[] | select(.system == false)]'
+curl -sf -H "PRIVATE-TOKEN: $GITLAB_TOKEN" "$API/merge_requests/$MR_ID/draft_notes?per_page=100" | jq '[.[] | {note, position: .position | {new_path, new_line}}]'
 ```
 
-**Done when:** you know which findings, if any, are already posted.
+Draft notes are visible only to their author, so the second call returns the pending drafts from an earlier unsubmitted run (e.g. before a new push). Treat them as already posted.
+
+**Done when:** you know which findings, if any, are already posted or pending as drafts.
 
 ## 5. Spawn all three axis sub-agents in parallel
 
@@ -75,7 +78,7 @@ Merge the three finding lists. Do not rerank across axes — a Standards 🟡 an
 Two dedup passes, in order:
 
 1. **Cross-axis** — Standards and Best Practices run blind to each other, so the same hunk can surface twice (e.g. both flag a missing `AsNoTracking`). Same file + same line + same underlying point → merge into one finding, keep the higher priority, note both axes in its tag (`Standards + Best Practices`).
-2. **Against existing comments** — drop anything that duplicates a note already on the MR from step 4.
+2. **Against existing comments** — drop anything that duplicates a note or pending draft note already on the MR from step 4.
 
 **Done when:** one combined, de-duplicated finding list exists, each finding tagged with its originating axis (or axes, if merged).
 

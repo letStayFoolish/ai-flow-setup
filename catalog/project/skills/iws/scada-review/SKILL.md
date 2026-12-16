@@ -17,7 +17,13 @@ Both branches read [`RULES.md`](RULES.md) — the living reference of this team'
 
 Credentials are edited in exactly one place — the `env` block of `~/.claude/settings.local.json`.
 
-If any var is still empty after this, stop and tell the user which one — don't guess or fall back to a hardcoded value. To rotate a token: edit only `~/.claude/settings.local.json`, nothing else — the regeneration above picks it up automatically next run.
+It holds `GITLAB_URL`, `GITLAB_TOKEN` (needs `api` scope: draft notes are writes), `JIRA_URL`, `JIRA_EMAIL`, `JIRA_TOKEN`. Derive the project base once per run:
+
+```bash
+API="$GITLAB_URL/api/v4/projects/inVIEW%2FinViewWebScada"
+```
+
+If any var is empty, stop and tell the user which one — don't guess or fall back to a hardcoded value. To rotate a token: edit only `~/.claude/settings.local.json`.
 
 All GitLab calls: `curl -sf -H "PRIVATE-TOKEN: $GITLAB_TOKEN" "$API/..."`. All Jira calls: `curl -sf -u "$JIRA_EMAIL:$JIRA_TOKEN" "$JIRA_URL/rest/api/3/issue/<ID>"`. Pipe every response through `jq` — never eyeball raw JSON.
 
