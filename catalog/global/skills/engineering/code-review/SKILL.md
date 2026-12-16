@@ -33,7 +33,7 @@ Look for the originating spec, in this order:
 
 ### 3. Identify the standards sources
 
-Anything in the repo that documents how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md` — search nested and root.
+The repo's factory config (`factory.md` beside `issue-tracker.md`) lists `Review standards` → those files lead the list, in its order, and win on conflict. Then anything in the repo that documents how code should be written, such as `CODING_STANDARDS.md` or `CONTRIBUTING.md` — search nested and root.
 
 If nothing is found, create empty `CODING_STANDARDS.md` and `CONTRIBUTING.md` at the repo root and note in the final report that they're new and empty. This gives the user a place to grow standards over time, starting with step 6 below.
 

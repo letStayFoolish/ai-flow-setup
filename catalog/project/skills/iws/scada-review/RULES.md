@@ -111,6 +111,10 @@ Hint bez dokaza iz plana izvršavanja, ili raw SQL koji nosi celu logiku upita �
 
 **Pravilo:** Polje ne sme postojati samo u cache-u, a ne i u bazi: na prvo osvežavanje iz baze se gubi. Pri izmeni: prvo invalidirati cache, pa upisati u bazu (neuspeh u bazi → greška korisniku, sledeće čitanje vuče ispravno stanje iz baze). Neuspeh upisa u cache (Redis) ne sme biti tih ako tok posle njega zavisi od te vrednosti. (!1513, !1632)
 
+### Najnoviji obrazac u repou
+
+**Pravilo:** Novi servis, cache, factory ili registracija prati najnoviji sličan feature u repou (npr. Passkey, UnrecognizedLogin: feature folder, `static Create`, `MemoryCache` + lock), ne stariji kod niti sopstveni oblik. Reviewer traži taj precedent (`git log` po sličnim fajlovima) i navodi ga u komentaru. Interfejs i factory klasa sa jednom implementacijom, public konstruktor umesto static factory metode, ručno pisan expiry umesto `MemoryCache` i varijanta inicijalizacije po modulu umesto jedne factory → traži izmenu. (!1774, !1805)
+
 ---
 
 ## 3. Logovanje

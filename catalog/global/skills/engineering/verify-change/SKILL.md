@@ -42,6 +42,8 @@ Send one message with one `review-spec` Agent call per source, in the background
 
 > For every numbered item give one verdict — MET / PARTIAL / MISSING / WRONG — with `path:line` evidence, read end to end through the code, not from commit messages. Then list behaviour no item asked for (scope creep). Mark items whose truth only shows at runtime as `RUNTIME`. Under 400 words.
 
+The factory config has `Static analysis` → run it on the PR/MR and list each issue under gate 1 as broken.
+
 **Done when:** every item on every list has a verdict.
 
 ## 4. Pick the QA surface
