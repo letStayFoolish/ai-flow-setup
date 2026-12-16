@@ -91,6 +91,8 @@ If the spec is missing, skip the Spec sub-agent and note this in the final repor
 
 Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings — the two axes are deliberately separate (see _Why two axes_).
 
+Before presenting, hold each Standards finding against the spec text: a finding on a shape the spec names verbatim (a signature, a name, a call site it lists) keeps its place under `## Standards`, tagged **spec-prescribed — owner call**. It is a question for whoever wrote the spec, outside the fix list.
+
 End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes — that's the reranking the separation exists to prevent.
 
 ### 6. Capture standards feedback
