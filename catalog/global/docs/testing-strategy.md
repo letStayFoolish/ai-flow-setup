@@ -158,7 +158,7 @@ public class OrderTests
 
 - Use builder pattern or factory methods for test entities.
 - Keep test data minimal — only what the test needs.
-- Pin a rule with fixture values that differ from every value the code could read instead (entity default, hard-coded literal, request value, a sibling field of the same type): if the expected value equals one of them, code reading that one passes the test too. A mutation check swaps in each of them, the sibling included.
+- Fixture values differ from every default and fallback the code could read: the rule lives in the `tdd` skill (**Fixtures differ from every fallback**).
 - Clean up after each test (transaction rollback or database per fixture).
 - Do not share mutable state between tests.
 
