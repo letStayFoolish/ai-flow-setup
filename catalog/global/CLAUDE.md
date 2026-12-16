@@ -15,6 +15,7 @@
 
 - Be extremely concise. Sacrifice grammar when it improves brevity. Skip obvious explanations; assume I know the language and standard programming concepts.
 - Keep conversations, explanations, and non-shared documents in Serbian, preserving common technical terms in English. Write all shared artifacts (PRDs, RFCs, ADRs, specs, etc.) in English, except MR descriptions, GitLab comments, and Jira tickets (summary, description, comments): write those in Serbian (the team is Serbian).
+- Open every PR/MR through the `pr` skill, including MRs in submodules and shared repos.
 - Always show the full file path in code references (`src/Api/Endpoints/OrdersEndpoint.cs:42`)
 - When suggesting refactors, explain the trade-off, not just the benefit
 - I work on macOS (Rider IDE), run WSL when on Windows — use Unix commands in Bash
