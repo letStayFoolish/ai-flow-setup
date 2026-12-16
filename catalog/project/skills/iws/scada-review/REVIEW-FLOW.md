@@ -82,9 +82,19 @@ Two dedup passes, in order:
 
 **Done when:** one combined, de-duplicated finding list exists, each finding tagged with its originating axis (or axes, if merged).
 
+## 6a. Summarize the MR
+
+From the diff (step 3) and the ticket (step 2), write a short summary for the reviewer, in Serbian. It is shown to the user only, never posted to GitLab.
+
+- **Šta MR radi:** one or two sentences, in the ticket's domain language.
+- **Oblik izmene:** the smallest view that makes it clear: a `diff` sketch of the call tree, state flow or file layout, pseudocode, or a shallow file tree. Keep only the calls, files and boundaries that matter; one view, rarely two.
+- **Merge Danger:** one-way or two-way door (migrations, data changes, public API/contract changes are one-way), and the blast radius in one word with one line of what could break (consumers, microservices, FE contract, performance).
+
+**Done when:** the summary fits on one screen.
+
 ## 7. Present and confirm
 
-Show findings grouped by axis, then by priority within axis; ticket checklist with verdicts; and a "what's done well" section. Ask: "Šta da pošaljem? Sve nalaze, samo kritične/visoke, ili odaberi brojeve?" **Never post anything before this confirmation.**
+Show the MR summary from step 6a first. Then show findings grouped by axis, then by priority within axis; ticket checklist with verdicts; and a "what's done well" section. Ask: "Šta da pošaljem? Sve nalaze, samo kritične/visoke, ili odaberi brojeve?" **Never post anything before this confirmation.**
 
 ## 8. Create draft notes (GitLab review mode)
 

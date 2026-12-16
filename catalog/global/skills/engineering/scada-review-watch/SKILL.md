@@ -35,7 +35,7 @@ If the review fails before that, delete the line `<iid> <head_sha>` from `~/.cla
 
 ## 3. Notify
 
-`PushNotification` "!<iid> review spreman: <N> draft komentara (🔴<a> 🟠<b> 🟡<c>)". Show: MR web_url, the findings table (axis, priority, `file:line`, one-line summary), ticket checklist verdicts, "what's done well". Tell me to check the diff, edit or delete drafts and submit in GitLab (or Rider). Do not wait for an answer: go straight to clean up and the next queued event.
+`PushNotification` "!<iid> review spreman: <N> draft komentara (🔴<a> 🟠<b> 🟡<c>)". Show: MR web_url, the MR summary from `REVIEW-FLOW.md` step 6a, the findings table (axis, priority, `file:line`, one-line summary), ticket checklist verdicts, "what's done well". Tell me to check the diff, edit or delete drafts and submit in GitLab (or Rider). Do not wait for an answer: go straight to clean up and the next queued event.
 
 If at least one draft note was posted, append `<iid>` to `~/.claude/state/scada-review-watch.pending`.
 
