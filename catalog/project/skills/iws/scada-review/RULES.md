@@ -169,6 +169,10 @@ Hint bez dokaza iz plana izvršavanja, ili raw SQL koji nosi celu logiku upita �
 
 Revert ne briše secret iz git istorije (ni squash, GitLab čuva push-ovane commit-e): commit-ovan token se smatra kompromitovanim i rotira se, a novi ide samo kao secret. Isto važi za seed podatke: bez live sesija, GUID-ova i tokena iz QA/prod baze u CSV-ovima. Commit-ovane test vrednosti (npr. pragovi za ručni QA) ne ostaju u config-u. (!1651, !1369, !1582)
 
+### Config ključ sa default-om ne ide u lokalne config fajlove
+
+**Pravilo:** Novi config ključ koji ima default u kodu ne dodaje se u lokalne `.config` fajlove (`IwsAspNetCoreWebApi.config`, `WebAndSocketServerCore.config`). U njih ide samo ključ bez default-a. (!1805)
+
 ### Migracije samo nakon merge-a u develop
 
 **Pravilo:** DB migracija se ne nalazi u MR-u. Kreira se lokalno nakon merge-a u develop.

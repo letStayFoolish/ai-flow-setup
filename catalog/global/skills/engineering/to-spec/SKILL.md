@@ -52,6 +52,10 @@ A list of implementation decisions that were made. This can include:
 - API contracts
 - Specific interactions
 - The **unhappy states** of every UI flow it touches — loading, server error, editing an existing record — each decided or named in Out of Scope. A spec silent on one leaves the implementer to guess it. Weigh each against the repo's conventions (e.g. no silently swallowed errors): keeping today's behaviour where it breaks one is a decision the spec names, with its reason.
+- Every **entry point** that reaches the changed behaviour — legacy and v2 endpoints, sockets, background jobs that share the service — each named in scope or in Out of Scope.
+- **Update semantics** of every writable field: what an omitted field, an unchanged re-submit and an explicit clear each do.
+- **Existing data and deployments**: behaviour on a database that was upgraded rather than freshly seeded, and in every deployment the feature runs in (plain http, monolith and microservices).
+- The **design reference** for every new UI element — a mock, or the existing screen it mirrors; none given → an open question in Further Notes.
 
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
 
