@@ -8,7 +8,7 @@ Implement the work described by the user in the spec or tickets.
 
 Before writing code, run a one-paragraph **structure check** against `~/.claude/docs/design-patterns.md`: what varies in this work, what shape the codebase already uses for it, and whether every abstraction you are about to introduce is earned *today* — a second concrete implementation exists, or it crosses an architectural boundary. Cut whatever isn't. Skip this for mechanical or single-file changes.
 
-Use /tdd where possible, at pre-agreed seams.
+Before writing the first test, invoke the `tdd` skill: its red rule decides whether a test counts as evidence. Work test-first at pre-agreed seams.
 
 Run typechecking regularly, single test files regularly, and the full test suite once at the end. Run the repo's format command first (the factory config's `Format command`, else its `format` script), so the full run checks formatted files. When `~/.claude/hooks/verify-changes.sh` exists, the full run is `~/.claude/hooks/verify-changes.sh --now` from the repo root: it holds the repo's verify lock and marks the tree green, so the Stop hook skips a second run.
 
