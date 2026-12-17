@@ -45,6 +45,7 @@ The user has asked for a **retrospective**. You are suggesting improvements to t
 5. **Line and Factory modes** — after the user picks which candidates to apply and they land:
    - Fill the Line's `→ Station changes` column in `~/.claude/factory-log.md` with each applied change (file + one line); the Line has no row yet (an S route never writes one) → append it first from `line.md` and `findings.md`. A finding left without a change stays listed, so the next Factory retro sees it recur.
    - Mark each finding the change addresses in `findings.md` as `→ <file>`.
+   - An applied change filed as an issue names its places and a verification that lists exactly those places when run at filing: a grep matches the shape the places share, not a name other code also uses (a type every caller constructs), and the list is that grep's output.
    - Line mode, PR/MR merged and QA passed: set `Status: done` in `line.md` and offer to remove the Line's worktree (`git worktree remove <path>`). A Line still `handed-over` or `returned` keeps its status — a mid-Line retro is fine, and the closing one still follows.
 
 ## Reference

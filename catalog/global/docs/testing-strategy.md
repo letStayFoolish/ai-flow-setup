@@ -158,7 +158,7 @@ public class OrderTests
 
 - Use builder pattern or factory methods for test entities.
 - Keep test data minimal — only what the test needs.
-- Fixture values differ from every default and fallback the code could read: the rule lives in the `tdd` skill (**Fixtures differ from every fallback**).
+- Fixture values a test asserts differ from every default and fallback the code could read: the rule lives in the `tdd` skill (**Fixtures differ from every fallback**). A seed helper's default parameter for data no test asserts through it may equal the entity default.
 - Clean up after each test (transaction rollback or database per fixture).
 - Do not share mutable state between tests.
 
