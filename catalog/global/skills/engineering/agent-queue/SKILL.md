@@ -26,7 +26,18 @@ Every `~/.claude/lines/*/line.md` whose PR is merged and whose `Status:` isn't `
 
 ## 1b. Recurring-finding gate
 
-Read every `~/.claude/lines/*/findings.md` and `~/.claude/factory-log.md`. Count only **escaped** findings — Source is a reviewer, QA, `verify-change` or `retro`. A finding the Line's own `code-review` or QA pre-check stopped before the PR is the gate doing its job, not a miss. The same Station letting the same kind of escaped finding through in 2+ Lines, with `→ Change` still empty → launch nothing; name the Station, the finding and the Lines, and stop with `Next: /retro factory`.
+Count only **escaped** findings — Source is a reviewer, QA, `verify-change` or `retro`. A finding the Line's own `code-review` or QA pre-check stopped before the PR is the gate doing its job, not a miss. List the escaped findings still without a change (Line | Source | Station | Finding) instead of reading every `findings.md` whole:
+
+```bash
+for f in ~/.claude/lines/*/findings.md; do
+  awk -F'|' -v line="$(basename "$(dirname "$f")")" '
+    /^\| 20/ { src=tolower($3); change=$7; gsub(/[ \t]/, "", change)
+      if (src ~ /review|qa|verify-change|retro/ && src !~ /code-review|pre-?check/ && change == "")
+        print line " |" $3 "|" $6 "|" substr($4, 1, 100) }' "$f"
+done
+```
+
+Then read `~/.claude/factory-log.md` for returned Lines (`MR returned: y`) whose `→ Station changes` is empty. The same Station letting the same kind of escaped finding through in 2+ Lines, with `→ Change` still empty → launch nothing; name the Station, the finding and the Lines, and stop with `Next: /retro factory`.
 
 ## 2. Read the queue
 
