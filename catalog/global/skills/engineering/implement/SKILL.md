@@ -10,7 +10,7 @@ Before writing code, run a one-paragraph **structure check** against `~/.claude/
 
 Use /tdd where possible, at pre-agreed seams.
 
-Run typechecking regularly, single test files regularly, and the full test suite once at the end. When `~/.claude/hooks/verify-changes.sh` exists, the full run is `~/.claude/hooks/verify-changes.sh --now` from the repo root: it holds the repo's verify lock and marks the tree green, so the Stop hook skips a second run.
+Run typechecking regularly, single test files regularly, and the full test suite once at the end. Run the repo's format command first (the factory config's `Format command`, else its `format` script), so the full run checks formatted files. When `~/.claude/hooks/verify-changes.sh` exists, the full run is `~/.claude/hooks/verify-changes.sh --now` from the repo root: it holds the repo's verify lock and marks the tree green, so the Stop hook skips a second run.
 
 Commit to the current branch once the full suite and the check for every acceptance criterion have finished green, then use /code-review: it reads commits only.
 
