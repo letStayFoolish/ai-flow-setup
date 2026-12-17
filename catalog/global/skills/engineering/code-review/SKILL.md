@@ -72,6 +72,8 @@ Both directions are judgement calls of the same weight as the smells above, and 
 
 Send a single message with two `Agent` tool calls, run in the background: `subagent_type: review-standards` for Standards, `subagent_type: review-spec` for Spec. Each agent definition owns its model and effort. Never fall back to `general-purpose`.
 
+Both prompts carry the checks already run on this diff and their results (a green suite, an inspected query or output), so neither axis reports a verified behaviour as unverified.
+
 **Standards sub-agent prompt** — include:
 
 - The full diff command and commit list.
