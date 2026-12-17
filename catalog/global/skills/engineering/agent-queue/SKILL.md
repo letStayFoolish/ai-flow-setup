@@ -84,7 +84,7 @@ You run in an isolated worktree whose guard refuses compound commands: run each 
 
 Scope: implement what the issue asks and nothing else. An issue that names a first step for one PR asks for that step: build it, and meet the verification that step can meet. Never modify <off-limits paths>. If the issue is wrong, already fixed, needs an off-limits path, or is bigger than one PR and names no first step, comment on the issue explaining why, run `<release>`, open no PR, and stop. Other branches' PRs and CI runs belong to other sessions: name a failure you see there in your report and keep to your own branch.
 
-The skill ends with /code-review. Settle every finding before you push: fix it, or keep the code and give the reason in the PR body. A PR from this session must already be reviewed.
+The skill ends with /code-review. Settle every finding before you push: fix it, or keep the code and give the reason in the PR body. A finding that breaks a rule in the repo's domain docs (`CONTEXT.md`, an ADR) is fixed, or filed as a follow-up issue naming the rule and every place that breaks it; existing code breaking the same rule is a second place to file, not a reason to keep. A PR from this session must already be reviewed.
 
 When the diff changes what a screen shows, dispatch the `qa` agent in pre-check mode against the running app (<run-the-app>) with the issue's verification lines, and save its table to `~/.claude/lines/feature-issue-<N>/qa-precheck.md`. The app cannot start → record the row as BLOCKED with the reason.
 
