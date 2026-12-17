@@ -12,6 +12,7 @@ disable-model-invocation: true
 - **Base branch** — the branch the repo's CLAUDE.md names for agent PRs (e.g. `develop`); else the default branch (`gh repo view --json defaultBranchRef -q .defaultBranchRef.name`).
 - **Queue label** — the label the repo's triage-labels doc maps to `ready-for-agent`; else `ready-for-agent`.
 - **Off-limits paths** — anything the repo's CLAUDE.md says must not be modified. They go into the prompt.
+- **Run the app** — the factory config's `Run the app` entry (e.g. a `run-local` skill); none → drop the QA pre-check paragraph from the prompt.
 - **Claimed / review labels** — the labels the repo's factory config `Claim ticket` and `Ticket in review` commands set (e.g. `agent-in-progress`, `agent-review`); none → skip WIP counting by label and count running `issue-*` sessions instead.
 - **Triage labels** — the labels the triage-labels doc maps to `needs-info` and `needs-triage`; else those names. Check them against `gh label list`: for one the repo lacks, leave its flag out of the commands below.
 
@@ -81,13 +82,15 @@ Before anything else: `git fetch origin <base> && git switch -C feature/issue-<N
 
 You run in an isolated worktree whose guard refuses compound commands: run each `git` command on its own from the worktree root, write files with the Write tool, and pass `gh` bodies with `--body-file`.
 
-Scope: implement what the issue asks and nothing else. An issue that names a first step for one PR asks for that step: build it, and meet the verification that step can meet. Never modify <off-limits paths>. If the issue is wrong, already fixed, needs an off-limits path, or is bigger than one PR and names no first step, comment on the issue explaining why, run `<release>`, open no PR, and stop.
+Scope: implement what the issue asks and nothing else. An issue that names a first step for one PR asks for that step: build it, and meet the verification that step can meet. Never modify <off-limits paths>. If the issue is wrong, already fixed, needs an off-limits path, or is bigger than one PR and names no first step, comment on the issue explaining why, run `<release>`, open no PR, and stop. Other branches' PRs and CI runs belong to other sessions: name a failure you see there in your report and keep to your own branch.
 
 The skill ends with /code-review. Settle every finding before you push: fix it, or keep the code and give the reason in the PR body. A PR from this session must already be reviewed.
 
+When the diff changes what a screen shows, dispatch the `qa` agent in pre-check mode against the running app (<run-the-app>) with the issue's verification lines, and save its table to `~/.claude/lines/feature-issue-<N>/qa-precheck.md`. The app cannot start → record the row as BLOCKED with the reason.
+
 Put `Closes #<N>` in the body of your last commit, not only in the PR: GitHub only honours a PR keyword on a merge into the default branch.
 
-If you built only a first step, file the rest before the PR, because `Closes #<N>` closes the whole issue: `gh issue create --label <needs-triage>` plus the issue's topic labels (e.g. `architecture-scan`, never its size or state labels), its body opening with `Follow-up to #<N>`, then the remaining work and the verification still unmet. When the remaining work is a decision for the owner (a product or domain choice, not code), label it `<needs-info>` in place of `<needs-triage>` and list the options, each naming what it changes in code, so the owner answers before any session picks it up. Link it in the PR body.
+If you built only a first step, file the rest before the PR, because `Closes #<N>` closes the whole issue: `gh issue create --label <needs-triage>` plus the issue's topic labels (e.g. `architecture-scan`, never its size or state labels), its body opening with `Follow-up to #<N>`, then the remaining work and the verification still unmet. When the remaining work is a decision for the owner, label it `<needs-info>` in place of `<needs-triage>` and list the options, each naming what it changes in code and which lines of the unmet verification it meets, so the owner answers before any session picks it up. The remaining work is a decision for the owner when it offers alternatives ("pick one") or leaves a product or domain question open, even when every alternative is code. Link it in the PR body.
 
 Then push and open a draft PR with `--base <base>`, titled per `~/.claude/docs/git-workflow.md` after the change it makes, its body written with the `pr` skill and ending with `Closes #<N>`. Evidence: the test you made fail and then pass, and the exact check commands you ran; say plainly what you could not verify. Comment the PR link on the issue, then run `<in-review>`.
 

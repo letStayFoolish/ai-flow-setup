@@ -7,6 +7,7 @@ Per-repo file, next to `issue-tracker.md` (default `docs/agents/factory.md`). Dr
 
 - Base branch: <branch Lines start from and PRs/MRs target, e.g. `develop`>
 - Verify command: <one command that runs build, lint and every test project, e.g. `npm run verify`>
+- Format command: <one command that rewrites the files a branch touches into the shape lint checks, e.g. `npm run format`; or none>
 - Worktree setup: <commands a fresh worktree needs, e.g. `npm ci`, `git submodule update --init <paths>`; or none>
 - Schema check: <command proving the migration chain is linear, e.g. `dotnet ef migrations has-pending-model-changes`; or none>
 - Disposable database: <how to start a throwaway DB for migration apply/rollback/apply, e.g. `docker run --rm -d -p 55432:5432 postgres:16`; or none>
