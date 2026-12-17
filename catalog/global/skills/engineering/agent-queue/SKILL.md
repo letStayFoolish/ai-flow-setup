@@ -94,7 +94,7 @@ If you built only a first step, file the rest before the PR, because `Closes #<N
 
 Then push and open a draft PR with `--base <base>`, titled per `~/.claude/docs/git-workflow.md` after the change it makes, its body written with the `pr` skill and ending with `Closes #<N>`. Evidence: the test you made fail and then pass, and the exact check commands you ran; say plainly what you could not verify. Comment the PR link on the issue, then run `<in-review>`.
 
-Every code-review and QA pre-check finding goes to `~/.claude/lines/feature-issue-<N>/findings.md` (format in `~/.claude/docs/software-factory.md`) with its class and the Station that should have caught it, fixed or not; then append the Line's row to `~/.claude/factory-log.md`. Tick the done steps in `line.md`.
+Every code-review and QA pre-check finding goes to `~/.claude/lines/feature-issue-<N>/findings.md` (format in `~/.claude/docs/software-factory.md`) with its class and the Station that should have caught it, fixed or not; then append the Line's row to `~/.claude/factory-log.md`. Tick the done steps in `line.md` and set its `Status:` to `handed-over — draft PR #<pr>`.
 ```
 
 `<release>` is `gh issue edit <N> --remove-label <claimed-label> --add-label <needs-info>`: a stopped issue that keeps the claimed label holds a WIP slot for good.
