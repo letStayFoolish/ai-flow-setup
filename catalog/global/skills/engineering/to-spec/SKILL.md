@@ -16,7 +16,7 @@ The issue tracker and triage label vocabulary should have been provided to you �
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below. Before publishing, read it against every ADR and `CONTEXT.md` entry it touches: each rule, error key and exception is stated the same way in all of them; a contradiction is fixed in the same change. Then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
 
 <spec-template>
 
@@ -54,7 +54,8 @@ A list of implementation decisions that were made. This can include:
 - The **unhappy states** of every UI flow it touches — loading, server error, editing an existing record — each decided or named in Out of Scope. A spec silent on one leaves the implementer to guess it. Weigh each against the repo's conventions (e.g. no silently swallowed errors): keeping today's behaviour where it breaks one is a decision the spec names, with its reason.
 - Every **entry point** that reaches the changed behaviour — legacy and v2 endpoints, sockets, background jobs that share the service — each named in scope or in Out of Scope.
 - **Update semantics** of every writable field: what an omitted field, an unchanged re-submit and an explicit clear each do.
-- **Existing data and deployments**: behaviour on a database that was upgraded rather than freshly seeded, and in every deployment the feature runs in (plain http, monolith and microservices).
+- **Existing data and deployments**: behaviour on a database that was upgraded rather than freshly seeded, in every deployment the feature runs in (plain http, monolith and microservices), and for stored times across time zones and DST.
+- **Concurrency** behind every invariant the spec or an ADR states ("never", "always", "the last X"): what two simultaneous requests do to it; an invariant that does not hold under a race is stated with that limit.
 - The **design reference** for every new UI element — a mock, or the existing screen it mirrors; none given → an open question in Further Notes.
 
 Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
@@ -68,6 +69,7 @@ A list of testing decisions that were made. Include:
 - A description of what makes a good test (only test external behavior, not implementation details)
 - Which modules will be tested
 - Prior art for the tests (i.e. similar types of tests in the codebase)
+- One case per behaviour, tested once at the shared seam; entry points that reach the same behaviour are listed in Implementation Decisions, not repeated as cases
 
 ## Out of Scope
 
