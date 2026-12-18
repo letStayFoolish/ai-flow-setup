@@ -81,6 +81,8 @@ Sort every non-passing item into one class:
 
 Hand the **broken** items to an `implementer` Agent. Pass pointers only: the report path as its ticket, the spec and ticket, the branch. Brief: fix exactly the broken items, each pinned by a red test first; local commits only.
 
+A fix that renames a type or changes a decision carries the rename to its tests and the decision to the spec in the same commit; grep the old name across tests and docs before committing.
+
 Then rerun only the failed items through their own gate (step 3 or 5) on the new local `HEAD`, and update the report. Two fix rounds at most; whatever still fails after that goes to the developer.
 
 Work beyond the broken items (a new ticket, a developer request mid-verify) gets its own Fix-rounds row and runs gate 3 like any change; the report's `$HEAD` and verdict always track the latest commit. Before the developer pushes, check the MR/PR body still describes the full scope; if not, offer `/pr`.
